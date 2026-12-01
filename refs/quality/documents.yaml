@@ -596,16 +596,16 @@ documents:
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
 - path: docs/computational-materials-science/molecular-simulation/charge-equilibration.md
   topic: Charge equilibration (QEq)
-  scope: 전하 평형화 방법에서 원자별 부분 전하를 구하는 원리를 두 원자의 에너지 최소화로 설명하고, 전자구조 분할 정복법의 점유 조건 및 결합 해리에서의 한계를 살펴봅니다.
+  scope: 두 원자 사이에 전하를 얼마나 옮기면 에너지가 가장 낮아지는지 계산하고, 같은 원리로 여러 원자의 부분 전하를 구하는 방법과 결합이 끊어질 때의 한계를 살펴봅니다.
   kind: article
   group: computational-materials-science / molecular-simulation
   hashes:
-    source: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
-    content: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
-    outline: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
-    presentation: aa95c7f5921d1fd944f9506f4c159262365f0e1533073dab43d04d7e77024f53
+    source: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
+    content: 07674540a829723ac44a63ce38e6722efb064ed56c80daf7d583a8b45fbce14e
+    outline: 9f542af445ab9d61eda3fb705e84f79d5f2ef13cc18fbbf38e8733ee69b52997
+    presentation: 082fdb59efd15c12999e9167672e461cda26b1311a839b925f1bfe2c843f5db9
   metrics:
-    characters: 3066
+    characters: 3719
     explanatory_elements:
       total: 5
       figures: 2
@@ -614,7 +614,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets:
+  assets: &id001
     docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
     docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
   review:
@@ -627,12 +627,10 @@ documents:
       name: ''
       reasoning_effort: ''
       source: ''
-    source_hash: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
-    content_hash: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
-    outline_hash: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
-    assets:
-      docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
-      docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+    source_hash: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
+    content_hash: 07674540a829723ac44a63ce38e6722efb064ed56c80daf7d583a8b45fbce14e
+    outline_hash: 9f542af445ab9d61eda3fb705e84f79d5f2ef13cc18fbbf38e8733ee69b52997
+    assets: *id001
     evidence_path: refs/quality/evidence/4ac473bd66a1209dc81951276254a80fb2181c753729818a936a6c8386c64adf.yaml
     finding_counts:
       supported: 11
@@ -640,6 +638,33 @@ documents:
       insufficient: 0
       inaccessible: 0
     summary: 신규 본문 전체, 2개 그림의 실제 파일과 캡션, 참고문헌 4편을 확인했다. 가상 예제의 부호·곡률·두 극한의 에너지·전하합과 기울기가 원문 정의 및 독립 계산과 일치한다. 모든 항목 supported.
+    scientific_review:
+      status: pass
+      scope: facts
+      coverage: full
+      rubric_version: 4
+      reviewed_at: '2026-12-02'
+      model:
+        name: ''
+        reasoning_effort: ''
+        source: ''
+      source_hash: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
+      content_hash: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
+      outline_hash: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
+      assets:
+        docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
+        docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+      evidence_path: refs/quality/evidence/4ac473bd66a1209dc81951276254a80fb2181c753729818a936a6c8386c64adf.yaml
+      finding_counts:
+        supported: 11
+        mismatch: 0
+        insufficient: 0
+        inaccessible: 0
+      summary: 신규 본문 전체, 2개 그림의 실제 파일과 캡션, 참고문헌 4편을 확인했다. 가상 예제의 부호·곡률·두 극한의 에너지·전하합과 기울기가 원문 정의 및 독립 계산과 일치한다. 모든 항목 supported.
+    polish:
+      updated_at: '2026-12-02'
+      from_source_hash: 53e0ac4e55b29673e5dc8a59ec31cf35d8e61d61b10a5ebff8858e0b9f45dc5e
+      to_source_hash: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
 - path: docs/computational-materials-science/molecular-simulation/index.md
   topic: Molecular simulation
   scope: Molecular simulation의 이론적 배경과 검증된 입문 문서를 연결하는 주제 인덱스
@@ -2657,16 +2682,16 @@ documents:
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
 - path: docs/computational-science/divide-and-conquer/method.md
   topic: Divide-and-conquer electronic structure calculations
-  scope: 원자 사슬을 예로 들어 전자구조 분할 정복법의 부분계와 버퍼, 공통 화학 퍼텐셜, 전자 밀도의 조립을 설명하고 계산 비용과 경계 오차를 비교합니다.
+  scope: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를 계산하고, 각 구간에 이웃 원자를 얼마나 포함하느냐에 따라 정확도와 계산량이 어떻게 달라지는지 살펴봅니다.
   kind: article
   group: computational-science / divide-and-conquer
   hashes:
-    source: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
-    content: a3dec848a917f7eee89b283d830e7f6a62e4a7718acced47b76836d722fa004c
-    outline: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
-    presentation: bc19ed6bba89cca8bc5a3e0c62fbdcb68be0b341099b2978cacc4986c5f8065a
+    source: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
+    content: 8182e57eb5ec601b995f14e6b2a25f1e52b4536d3705251e47b7e34f8a5580e3
+    outline: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
+    presentation: 7139f3bcdf4f58afbbb34838c54a8a0ed7b0c38b78e0a23b62435672be8cf9b9
   metrics:
-    characters: 3556
+    characters: 3732
     explanatory_elements:
       total: 3
       figures: 2
@@ -2675,7 +2700,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets: &id001
+  assets: &id002
     docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
     docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
   review:
@@ -2688,10 +2713,10 @@ documents:
       name: ''
       reasoning_effort: ''
       source: ''
-    source_hash: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
-    content_hash: a3dec848a917f7eee89b283d830e7f6a62e4a7718acced47b76836d722fa004c
-    outline_hash: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
-    assets: *id001
+    source_hash: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
+    content_hash: 8182e57eb5ec601b995f14e6b2a25f1e52b4536d3705251e47b7e34f8a5580e3
+    outline_hash: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
+    assets: *id002
     evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
     finding_counts:
       supported: 10
@@ -2724,8 +2749,8 @@ documents:
       summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
     polish:
       updated_at: '2026-12-02'
-      from_source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
-      to_source_hash: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
+      from_source_hash: 1f1a5207ad3df973fcf2f5df6eb743711f6f291fb8a9bc0db6da4262cc454456
+      to_source_hash: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
 - path: docs/computational-science/geometric-deep-learning/crystal-graph-convolutional-neural-networks.md
   topic: 'Geometric deep learning: Crystal graph convolutional neural networks'
   scope: CGCNN의 주기 결정 그래프, gated convolution, pooling, PyTorch 구현과 재현 규약을 설명
@@ -6518,7 +6543,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets: &id002
+  assets: &id003
     docs/device-physics/semiconductor-process/images/evaporation-chamber.jpg: aee5bcbdfb6a1daba17c67dbf58f85a42d6091b8babe3ba0e03ddbf575d2fe52
     docs/device-physics/semiconductor-process/images/thermal-cvd-reactor.svg: 126d1a10270d8fb07e706b3cea8fc671476dce4fabb0881847e5debb54dba008
     docs/device-physics/semiconductor-process/images/ald-basics-illustration.svg: dd046f422f52e81de5069186ee3c15bb71d26824343cf784c0a6d87dbc0a3f3d
@@ -6535,7 +6560,7 @@ documents:
     source_hash: 7c3283db279195bb2fb51ecf0640ae3738acdb1824b7ac735b967af81cc80587
     content_hash: b68e064513dcdef2918f646d3caa8397334c73e142ba3a5fa75cef3d4cc7cc5b
     outline_hash: 1cb8b8cb14ab9694cfb9a4fe57bf4ce0500d6b40bd3e0c3d7d528b5f44e0c784
-    assets: *id002
+    assets: *id003
     evidence_path: refs/quality/evidence/94dd4b2cbf282558b074b8931f9678b8363d2547a8a4afaf08d9fa432e6fc2d6.yaml
     finding_counts:
       supported: 12

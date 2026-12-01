@@ -120,6 +120,7 @@ nav:
           - Hartree–Fock method: computational-materials-science/electronic-structure/hartree-fock-method.md
           - Density functional theory: computational-materials-science/electronic-structure/density-functional-theory.md
           - Exchange–correlation functionals: computational-materials-science/electronic-structure/exchange-correlation-functionals.md
+          - Divide-and-conquer electronic structure calculations: computational-materials-science/electronic-structure/divide-and-conquer.md
           - Electron localization function: computational-materials-science/electronic-structure/electron-localization-function.md
       - Excited-state physics:
           - Overview: computational-materials-science/many-body-perturbation/index.md
@@ -143,6 +144,8 @@ nav:
           - NEGF formalism: computational-materials-science/quantum-transport/negf-formalism.md
           - Surface Green's function: computational-materials-science/quantum-transport/surface-greens-function.md
           - Recursive Green's function: computational-materials-science/quantum-transport/recursive-greens-function.md
+      - Inelastic scattering and dephasing:
+          - Overview: computational-materials-science/inelastic-scattering-and-dephasing/index.md
           - Electron–phonon coupling: computational-materials-science/quantum-transport/electron-phonon-coupling.md
           - Inelastic electron transport: computational-materials-science/quantum-transport/inelastic-electron-transport.md
           - Büttiker probe method: computational-materials-science/quantum-transport/buttiker-probe-method.md
@@ -157,9 +160,6 @@ nav:
           - Wannier functions: computational-science/model-reduction/wannierization.md
           - Mode-space reduction: computational-science/model-reduction/mode-space-reduction.md
           - Overlapping fragments method: computational-science/model-reduction/overlapping-fragments-method.md
-      - Divide-and-conquer methods:
-          - Overview: computational-science/divide-and-conquer/index.md
-          - Divide-and-conquer electronic structure calculations: computational-science/divide-and-conquer/method.md
       - Geometric deep learning:
           - Overview: computational-science/geometric-deep-learning/index.md
           - Graph neural networks: computational-science/geometric-deep-learning/graph-neural-networks.md

@@ -1,0 +1,287 @@
+page: docs/computational-materials-science/quantum-transport/buttiker-probe-method.md
+hashes:
+  source: 550578c3977540471527b23eb8dfe51f710906a0d747eb56c072c34d892b96b7
+  content: 18d7d6c830aca2da48056e52ec895f9eb48619811682a0f841a0f65edde2b24d
+  outline: 0ce76dd608f89c8f893eb6644ef6ff5de5b69a5130bf73d83e2a29be5f04b80c
+  presentation: ad6fa44cc33a4a916812c457e3df57fa561ab3a0fd310c0394468f32b8a54b3b
+assets:
+  docs/computational-materials-science/quantum-transport/images/probe-three-terminal-topology.png: dbcf54f0b7929709fcd14bf05d5911e0906e23fb2a384b2157377b0bd85e0b5a
+  docs/computational-materials-science/quantum-transport/images/probe-occupation-comparison.png: 42412b986dbc0f3bef464cdc44e8367d34b13f951a7011f3ea723b00488abc7d
+rubric_version: 4
+assessment:
+  scope: facts
+  source_hash: 550578c3977540471527b23eb8dfe51f710906a0d747eb56c072c34d892b96b7
+  assets:
+    docs/computational-materials-science/quantum-transport/images/probe-occupation-comparison.png: 42412b986dbc0f3bef464cdc44e8367d34b13f951a7011f3ea723b00488abc7d
+    docs/computational-materials-science/quantum-transport/images/probe-three-terminal-topology.png: dbcf54f0b7929709fcd14bf05d5911e0906e23fb2a384b2157377b0bd85e0b5a
+  model:
+    name: ''
+    reasoning_effort: ''
+    source: ''
+  coverage:
+    mode: full
+    baseline_source_hash: null
+    checked:
+    - 제목·description·도입, §1–5 전체와 §6 서지 8건
+    - PNG 두 점, 그림 원본·계산·범례·캡션·대체 텍스트
+    dependencies:
+    - 전류의 부호와 상반성, 0 K와 대칭 투과, 단자와 포논의 서로 다른 자기 에너지, 분자선 저항 환산
+    reused_evidence: []
+  findings:
+  - id: probe
+    claim: 단자에 흡수된 전자는 위상 무상관으로 재방출되고 두 조건은 에너지 보존 범위와 점유가 다르다.
+    locations:
+    - description, 도입, §1 및 §5
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevB.75.035340 Förster, Samuelsson, Pilgram & Büttiker (2007)
+      provenance: 10.1103/PhysRevB.75.035340
+      locator: §II, Fig. 2
+      supports: 점유함수가 서로 다른 전압·위상완화 프로브의 전자 흡수와 비간섭 재방출
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II, Eqs. (7), (9)–(13)
+      supports: 국소 궤도와 프로브 사이 hybridization을 선택하고 전류 0으로 점유 또는 퍼텐셜을 결정한다.
+    check: γP=0이면 hybridization을 포함하는 모든 P-전극 투과가 0. 두 정의 모두 순전하가 프로브에 축적되지 않는다. 프로브가 열평형 분포를 따르는지와 위상의 무상관을 구분해 읽었다.
+    assumptions: 정상상태·비상호작용 전자 모형에 붙인 가상 단자이다. 국소 결합은 가능한 배치이다.
+  - id: currents
+    claim: 에너지별 영전류, 합산 영전류, 전기화학 퍼텐셜 탐색 방향과 에너지 교환
+    locations:
+    - §2(1),(2) 및 §5
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1103/PhysRevB.75.035340 Förster, Samuelsson, Pilgram & Büttiker (2007)
+      provenance: 10.1103/PhysRevB.75.035340
+      locator: §II, Figs. 2–3
+      supports: 평형 금속 저장고와 고정 에너지에서 수가 보존되는 저장고의 분포와 흐름
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II, Eqs. (8)–(14)
+      supports: 단자별 전류, 에너지별 제약, 페르미 함수, 영전류를 만족하는 화학 퍼텐셜
+    check: jP=Σa TPa(fP−fa)를 정리하면 분모 TPL+TPR인 가중평균이다. 두 T가 모두 0이면 어느 fP도 전류를 주지 않는다. 투과율과 온도를 고정하면 fP(E)는 μP에 대해 단조이므로 순방출이
+      양이면 μP를 낮춘다. 적분 가중치 E를 붙이면 입자수 상쇄 후에도 에너지 흐름은 남을 수 있다. e는 양의 크기이며 오른쪽 기준 전압 식과 양립한다.
+    assumptions: 상반성·단일 프로브, 양의 전류는 P에서 나간 입자흐름에 비례한다. jP는 공통 양의 전류 계수를 생략한다. 온도를 지정한 voltage probe.
+  - id: momentum
+    claim: 국소·양방향 결합에서 에너지별 영전류가 운동량 보존을 보장하지 않는다.
+    locations:
+    - §2(1) 마지막 문단
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II.A, Eq. (12) 뒤
+      supports: 에너지 보존 프로브가 분자 고유궤도 사이를 잇는다.
+    - id: 10.1103/PhysRevB.75.081301 Golizadeh-Mojarad & Datta (2007)
+      provenance: 10.1103/PhysRevB.75.081301
+      locator: arXiv:0712.3520, Eqs. (16)–(21), Fig. 4 및 본문
+      supports: site-local Büttiker probe와 운동량 보존 dephasing의 저항·투과를 비교한다.
+    check: 국소 궤도가 양방향 진행 상태와 겹치면 후방으로 돌아갈 확률도 있다. 진행 방향 보존은 영전류 식에 포함된 제약이 아니다.
+    assumptions: 특정 단자·방향으로만 나가는 모형 또는 상관된 산란장은 별도의 구조를 가정한다.
+  - id: occupations
+    claim: 대칭 단일 준위에서 계단형과 이중 계단형 점유가 서로 다른데도 두 프로브 전류가 각각 0이다.
+    locations:
+    - §2(3), 그림 2
+    category: scientific
+    status: supported
+    method: calculation
+    sources:
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II, Eqs. (9)–(13) 및 직후 retarded Green 함수
+      supports: 한 준위로 축소하면 TPa=ΓPΓa/[E²+(Γtot/2)²]이다.
+    - id: 10.1103/PhysRevB.75.035340 Förster, Samuelsson, Pilgram & Büttiker (2007)
+      provenance: 10.1103/PhysRevB.75.035340
+      locator: §II, Figs. 2–3
+      supports: 에너지별 평형 조건과 고정 온도에서 모든 에너지에 대한 순전류 0의 차이
+    check: 양쪽 Γ가 같으면 TPL=TPR=t(E)=t(−E). 창 안에서 fD=1/2, μP=0인 voltage probe는 E<0에서 j=+t, E>0에서 −t이다. 양끝 바깥에서는 j=0이다. 별도 수치
+      예로 ΓL=ΓR=20, ΓP=10 meV이면 j(−25)=+0.16, j(+25)=−0.16이었다. 창을 폭 0.01 meV인 중점 구간 10000개로 적분해 0을 확인했다.
+    assumptions: 준위 E0=0, 실수 이동 흡수, 넓은 띠, 0 K, μL/R=±50 meV. 불연속 한 점의 선택은 적분에 영향을 주지 않는다.
+  - id: figure-1
+    claim: 그림 1의 L·R·P와 국소 접속 위치, 출처·허가 및 발췌 표시
+    locations:
+    - §1 그림 1과 캡션
+    category: asset
+    status: supported
+    method: source
+    sources:
+    - id: 10.3390/e27101000 Bergfield (2025)
+      provenance: 10.3390/e27101000
+      locator: Fig. 1 상단 BDT 접합 삽입도, PDF p.7, p.1 CC BY 4.0 공지
+      supports: 두 금색 단자와 회색 프로브의 원래 접속, 단자 표시, 발췌 허가
+    check: 원 PDF 7쪽 삽입도와 PNG의 단자 색, 고리 및 결합 위치를 직접 대조했다. DOI·저자·그림 번호·가공 내용·라이선스 링크가 캡션에 있다.
+    assumptions: 원 논문의 voltage–temperature probe를 도입부 두 모형에 공통인 접속도에만 사용한다.
+  - id: figure-2
+    claim: 그림 2에 대칭 준위의 0 K 점유 해가 표시됨
+    locations:
+    - §2(3) 그림 2와 캡션, alt
+    category: asset
+    status: supported
+    method: calculation
+    sources:
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II Eqs. (9)–(13)
+      supports: 원 논문의 전류·점유 제약이 이 예제의 그래프 산출 근거다.
+    check: 문서에 들어간 PNG를 열어 y축 눈금 0, 0.5, 1과 x축 −50, 0, 50 meV를 읽었다. 직전 항목에서 유도한 해대로 음영 창 안의 실선은 0.5이고 점선은 0을 지나며 1에서 0으로 바뀐다.
+      두 경계 밖의 두 분포는 같다. 저장소 실험용 plot.py의 계산식도 대응한다.
+    assumptions: 표시한 것은 전자 점유이다. 단자 전압·투과 계수 자체의 그래프가 아니다.
+  - id: oni
+    claim: 분자선 길이별 저항과 모형의 프로브 세기 보정 및 비유일성
+    locations:
+    - §3 첫 두 문단
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1021/ja910547c Choi et al. (2010), JACS 132, 4358–4368
+      provenance: 10.1021/ja910547c
+      locator: 초록, Figs. 6, 8 및 hopping 분석의 100 molecules in parallel 설명
+      supports: ONI 단분자층을 CP-AFM으로 측정한 길이·온도 자료와 병렬 분자 수의 규모
+    - id: 10.1063/1.4926395 Kilgour & Segal (2015)
+      provenance: 10.1063/1.4926395
+      locator: ONI 자료 분석 (a)–(c), Figs. 11–12
+      supports: 길이별 저항의 지수·기울기를 모사한 탐색 범위, 가정한 분자 수와 접합 온도, γd
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II, Eq. (7)
+      supports: γd는 자리별 프로브와의 hybridization 에너지이다.
+    check: Choi 등의 실험과 Kilgour 등의 분석은 다른 연구팀이다. Fig. 11 비교에서 R1≈100Rmeas, 각 자리 동일 γd=0–100 meV 탐색 후 280–300 K에서 0–0.2 meV로
+      길이 추세를 재현했다. Fig. 12는 온도 의존성을 별도로 비교하며 이 수치가 모든 데이터에 적용된다고 하지 않는다.
+    assumptions: 0–0.2 meV는 Kilgour의 가정하에서 나온 모형 결과이다. 원 실험의 직접적인 포논 결합 측정 또는 독립 재현을 뜻하지 않는다.
+  - id: self-energy
+    claim: 프로브의 지연·lesser 자기 에너지와 -5i meV 예제
+    locations:
+    - §3 마지막 문단
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II, Eqs. (7), (10)–(11)와 Gr의 분모
+      supports: 넓은 띠 hybridization의 retarded 항 부호, 선택 궤도
+    - id: 10.1088/0957-4484/15/7/051 Datta (2004)
+      provenance: 10.1088/0957-4484/15/7/051
+      locator: §§7–8, Appendix B
+      supports: broadening의 반에 해당하는 음의 허수부 및 단자의 Σin=fΓ
+    - id: 10.1103/PhysRevB.75.205413 Frederiksen, Paulsson, Brandbyge & Jauho (2007)
+      provenance: 10.1103/PhysRevB.75.205413
+      locator: §III.B Eqs. (34)–(35)
+      supports: 표준 lesser 표기에서 i fΓ와 Γ=i(Σr−Σa)를 명시한다.
+    check: Re Σr를 수준 에너지에 흡수하면 Σr=−iΓ/2이고 10 meV의 절반은 5 meV이다. Datta 표기의 Σin=−iΣ<에 fΓ를 대입하면 본문 표기의 Σ<=ifΓ가 된다.
+    assumptions: 관심 에너지 구간의 WBL, 직교 고정 기저, 국소 독립 단자. 10 meV는 ONI 피팅값과 별도의 가정이다.
+  - id: mode
+    claim: 진동 모드·결합·프로브 폭의 물리적 구별과 금 7원자 사슬의 모드 에너지
+    locations:
+    - §4 서두 및 §4(1) 첫 문단, §5
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevB.75.205413 Frederiksen, Paulsson, Brandbyge & Jauho (2007)
+      provenance: 10.1103/PhysRevB.75.205413
+      locator: §II, Eqs. (3)–(4),(8)–(11), §IV Fig. 14(a,b)
+      supports: 힘상수의 질량 정규화 고유치에서 나오는 진동, 전자 Hamiltonian 미분, 금 원자선의 결합 길이 교대 진동 스펙트럼
+    - id: 10.1088/0953-8984/19/10/103201 Galperin, Ratner & Nitzan (2007)
+      provenance: 10.1088/0953-8984/19/10/103201
+      locator: §3의 진동·전자 Hamiltonian, Eqs. (7),(13),(15)
+      supports: 모드 에너지, 선형 전자–포논 결합과 접합의 준위 폭을 분리함
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II Eq. (7)
+      supports: 외부 프로브의 hybridization은 독립 파라미터
+    check: Fig. 14(a)의 교대 변위와 (b)의 주 피크 약 12.81 meV, 캡션의 일곱 원자와 29.20 Å 전극 간격을 나란히 확인했다. 소수 첫째 자리에서 12.8 meV이다. 이 지점의 숫자는
+      해당 계산에 귀속하고 미시 이론에서 모드 양자의 역할은 별도 문헌으로 교차 확인했다.
+    assumptions: 원자 수·전극 간격을 고정한 특정 Au 선의 계산값이다. 도판 속 μeV 스케일 선폭과 구별한다.
+  - id: coupling
+    claim: 고정된 기저에서 중심 차분과 해당 좌표의 영점 변위로 구한 전자–포논 행렬 원소
+    locations:
+    - §4(1) 둘째 문단
+    category: scientific
+    status: supported
+    method: calculation
+    sources:
+    - id: 10.1103/PhysRevB.75.205413 Frederiksen, Paulsson, Brandbyge & Jauho (2007)
+      provenance: 10.1103/PhysRevB.75.205413
+      locator: §II.A, Eq. (4), §II.D
+      supports: 모드에 투영한 전자 Hamiltonian 기울기에 정규화 길이를 곱한다.
+    - id: 10.1088/0953-8984/19/10/103201 Galperin, Ratner & Nitzan (2007)
+      provenance: 10.1088/0953-8984/19/10/103201
+      locator: §3 전자–포논 결합, Eqs. (7), (16)과 이어지는 설명
+      supports: 정규 좌표로 전개한 상호작용에서 선형 결합이 핵 변위 미분으로 주어진다.
+    check: 5 meV/[0.01−(−0.01)] Å=250 meV/Å=0.25 eV/Å. 같은 좌표의 xzp=0.04 Å를 곱하면 M=0.010 eV=10 meV이다.
+    assumptions: 손계산에 가정한 고정 직교 기저, 선형항과 동일한 좌표 정규화. Au 원문에서 가져온 행렬 원소가 아니다.
+  - id: phonons
+    claim: 평형 포논의 흡수·방출 수지, 유입 가중치, 최종 상태와 SCBA 반복
+    locations:
+    - §4(2) 및 §5
+    category: scientific
+    status: supported
+    method: calculation
+    sources:
+    - id: 10.1103/PhysRevB.75.205413 Frederiksen, Paulsson, Brandbyge & Jauho (2007)
+      provenance: 10.1103/PhysRevB.75.205413
+      locator: §III, Eqs. (27), (38)–(42), Fig. 5
+      supports: 무섭동 포논의 두 에너지 기여, 산란 자기 에너지의 shifted G 및 Dyson/Keldysh 반복
+    - id: 10.1088/0953-8984/19/10/103201 Galperin, Ratner & Nitzan (2007)
+      provenance: 10.1088/0953-8984/19/10/103201
+      locator: §3 Hamiltonian·SCBA, Eqs. (34)–(35), §5 근사 비교
+      supports: 선형 모드의 생성·소멸, 차있는 출발/빈 도착 상태, dressed 전자 G와 자기 에너지를 반복
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: §II.B, Eq. (13)
+      supports: voltage probe의 재방출 에너지는 저장고 분포로 정해진다.
+    check: ħω=20 meV이므로 E=50에서 방출 도착은 30, 흡수 도착은 70 meV. 도착 E=50을 택하면 흡수 출발은 30, 방출 출발은 70이다. kB=0.08617333262 meV/K에서 1/expm1[20/(300kB)]=0.856435469.
+      |M|²=100 meV²를 곱해 85.6435 및 185.6435 meV². 전이율에는 전자 상태가 추가로 관여하며, 빈 모드에서도 (N+1)이 살아있다. SCBA에서는 전자 G와 Σ를 반복하고, 외부 평형
+      포논을 가정할 수 있다.
+    assumptions: 20 meV는 별도 손계산 파라미터. 단일 포논·약한 선형 결합·평형 조화 진동자이며 인용한 수치는 가중치이고 전류 또는 율 단위가 아니다.
+  - id: references
+    claim: 참고문헌 8건의 서지 정체성과 위치 표시
+    locations:
+    - §6 [1]–[8]
+    category: bibliography
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevB.75.035340 Förster, Samuelsson, Pilgram & Büttiker (2007)
+      provenance: 10.1103/PhysRevB.75.035340
+      locator: APS 원문 서지 및 §II
+      supports: PRB 75, 035340 (2007), 출판 제목 확인
+    - id: 10.1063/1.4944470 Kilgour & Segal (2016)
+      provenance: 10.1063/1.4944470
+      locator: Segal 연구실 출판목록·PubMed 27036427·원문 §II
+      supports: JCP 144, 124107 (2016)
+    - id: 10.3390/e27101000 Bergfield (2025)
+      provenance: 10.3390/e27101000
+      locator: MDPI 원문 표제 및 Fig. 1
+      supports: Entropy 27, 1000 (2025)
+    - id: 10.1103/PhysRevB.75.081301 Golizadeh-Mojarad & Datta (2007)
+      provenance: 10.1103/PhysRevB.75.081301
+      locator: APS Rapid Communication 표제
+      supports: PRB 75, 081301(R) (2007)
+    - id: 10.1063/1.4926395 Kilgour & Segal (2015)
+      provenance: 10.1063/1.4926395
+      locator: JCP 출판 정보 및 본문 Figs. 11–12
+      supports: 143, 024111 (2015)
+    - id: 10.1088/0957-4484/15/7/051 Datta (2004)
+      provenance: 10.1088/0957-4484/15/7/051
+      locator: IOP 출판본 표제 및 §§7–8
+      supports: Nanotechnology 15, S433–S451 (2004)
+    - id: 10.1103/PhysRevB.75.205413 Frederiksen, Paulsson, Brandbyge & Jauho (2007)
+      provenance: 10.1103/PhysRevB.75.205413
+      locator: PRB 출판본 표제·목차·Fig. 14
+      supports: 75, 205413 (2007)
+    - id: 10.1088/0953-8984/19/10/103201 Galperin, Ratner & Nitzan (2007)
+      provenance: 10.1088/0953-8984/19/10/103201
+      locator: IOP 원문 서지·저자본 목차
+      supports: 'J. Phys.: Condens. Matter 19, 103201 (2007)'
+    check: 여덟 항목의 저자와 순서·제목·저널·권·연도·페이지 또는 논문 번호 및 DOI를 대조했다. 일부 프리프린트와 다른 출판 제목은 최종 서지를 기준으로 판정했다.
+    assumptions: 원고 식별에 영향 없는 대소문자 차이는 허용한다. 미러나 프리프린트는 같은 연구의 별도 독립 출처로 세지 않았다.
+  summary: 본문 전체, 두 PNG, 8개 서지를 각각 원문·계산과 대조했다. 모든 항목 supported. 이전 검토의 통과 판정이나 주장 근거는 승계하지 않았다. 특정 연구의 모형 수치는 그 구조 및 가정에
+    한하여 확인했다.

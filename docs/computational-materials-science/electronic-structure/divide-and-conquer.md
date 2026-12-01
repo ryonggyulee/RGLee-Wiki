@@ -9,7 +9,7 @@ description: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를
 분자를 어디서 나누느냐가 왜 중요할까요? 원자가 한 줄로 이어진 사슬을 예로 들면 경계에서 어떤 일이 생기는지 쉽게 볼 수 있습니다. 사슬 한가운데에서 원자 세 개만 떼어 내면 양 끝 원자는 이웃과의 결합을 하나씩 잃습니다. 이 세 원자 주변의 밀도를 원래 사슬에서와 가깝게 구하려면 양옆의 이웃도 계산에 포함해야 합니다. 이 사슬을 예로 들어 부분계의 경계를 정하고 밀도를 합치는 방법을 살펴본 뒤, 이웃을 어디까지 포함하느냐에 따라 오차와 계산량이 어떻게 달라지는지 비교합니다.[2,3]
 
 <figure id="summary-figure" markdown="span">
-![원자 사슬의 청록색 세 자리와 양옆의 주황색 한 자리씩이 같은 점선 안에 들어 있습니다.](images/method-summary.png)
+![원자 사슬의 청록색 세 자리와 양옆의 주황색 한 자리씩이 같은 점선 안에 들어 있습니다.](images/dac-summary.png)
 <figcaption markdown="1">요약 그림. 원자 사슬의 중심 영역과 버퍼 영역. 점선 안의 원자를 모두 계산에 포함하면 청록색 원자와 주황색 이웃 사이의 결합이 그대로 남습니다. 여기서 사용할 값은 청록색 세 자리 주변의 전자 밀도입니다. OpenAI gpt-image-2로 생성한 개념도입니다.[2,3]</figcaption>
 </figure>
 
@@ -17,7 +17,7 @@ description: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를
 
 사슬 가운데에서 멀리 떨어진 결합 하나를 바꿨다고 합시다. 전자를 채우는 기준 에너지인 **화학 퍼텐셜(chemical potential)**은 일정하고, 유효 퍼텐셜의 변화는 그 결합 부근에만 일어납니다. 이런 조건에서는 결합을 바꾼 곳이 가운데 원자에서 멀수록 그 원자 주변의 전자 밀도는 덜 변합니다. 한 지점의 밀도가 주로 가까운 이웃에 민감하다는 뜻에서 이를 전자계의 국소성(nearsightedness of electronic matter)이라고 합니다.[2,3,4]
 
-국소성을 이용하면 사슬의 각 구간에서 전자 밀도를 따로 계산할 수 있습니다. 다만 개별 전자 상태의 파동함수(wavefunction)는 사슬 전체에 걸쳐 퍼져 있을 수 있습니다. 그런 고유상태(eigenstate)의 모양까지 구하려면 각 부분계에서 얻은 궤도들이 전체 사슬에서 어떻게 결합하는지도 계산해야 합니다.[2,3]
+국소성을 이용하면 사슬의 각 구간에서 전자 밀도를 따로 계산할 수 있습니다. 다만 개별 전자 상태의 파동함수(wavefunction)는 사슬 전체에 걸쳐 퍼져 있을 수 있습니다. 그런 고유상태(eigenstate)의 모양은 여러 상태의 기여가 합쳐진 전자 밀도만 보고 알아낼 수 없습니다.[2,3]
 
 ## 2. 부분계의 중심 영역과 버퍼
 
@@ -29,7 +29,7 @@ description: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를
 
 ### (1) 공통 화학 퍼텐셜과 전자 점유
 
-[밀도 범함수 이론(density functional theory, DFT)](../../computational-materials-science/electronic-structure/density-functional-theory.md)으로 계산할 때는 먼저 사슬 전체의 전자 밀도로 유효 퍼텐셜을 구합니다. 각 부분계에 이 퍼텐셜을 쓰고 버퍼 바깥에 경계 조건(boundary condition)을 주면, 그 부분계의 Hamiltonian으로 전자 상태와 에너지를 구할 수 있습니다. 이 단계에서는 퍼텐셜이 이미 정해져 있으므로 여러 부분계를 동시에 계산할 수 있습니다.[2,3]
+[밀도 범함수 이론(density functional theory, DFT)](density-functional-theory.md)으로 계산할 때는 먼저 사슬 전체의 전자 밀도로 유효 퍼텐셜을 구합니다. 각 부분계에 이 퍼텐셜을 쓰고 버퍼 바깥에 경계 조건(boundary condition)을 주면, 그 부분계의 Hamiltonian으로 전자 상태와 에너지를 구할 수 있습니다. 이 단계에서는 퍼텐셜이 이미 정해져 있으므로 여러 부분계를 동시에 계산할 수 있습니다.[2,3]
 
 상태를 따로 구했으니 전자 수도 부분계마다 정해야 할까요? 대표적인 DaC 계산에서는 **사슬 전체에 넣을 전자 수** $N_{\mathrm e}$를 먼저 정합니다. 그런 다음 같은 에너지 기준에서 구한 각 상태의 에너지를 하나의 화학 퍼텐셜 $\mu$와 비교합니다. 유한한 전자 온도에서 페르미–디랙 분포(Fermi–Dirac distribution)를 쓰면 에너지가 낮은 상태일수록 전자가 차 있을 확률이 높습니다. 같은 $\mu$를 써도 부분계마다 상태 에너지가 다르므로 전자가 채워지는 정도도 달라질 수 있습니다.[2,3]
 
@@ -47,6 +47,12 @@ $$
 
 전자 수가 맞아도 새로 구한 밀도는 처음에 퍼텐셜을 만들 때 쓴 밀도와 다를 수 있습니다. 이때는 새 밀도로 사슬 전체의 유효 퍼텐셜을 갱신합니다. 멀리 있는 전하가 만드는 정전기 퍼텐셜도 여기에 반영됩니다. 갱신한 퍼텐셜로 부분계의 상태와 밀도를 다시 계산하고, 입력 밀도와 출력 밀도의 차이가 허용오차 안에 들 때까지 반복합니다. 이를 **자기일관 반복(self-consistent field, SCF)**이라고 합니다.[2,3]
 
+### (3) 수렴한 밀도에서 전체 계의 고유상태 구하기
+
+사슬 전체에 걸쳐 전자 상태 하나가 어떻게 퍼져 있는지 보려면 계산이 한 단계 더 필요합니다. 가장 직접적인 방법은 DaC로 수렴시킨 밀도에서 사슬 전체의 Kohn–Sham Hamiltonian을 구성하는 것입니다. 이 Hamiltonian을 고정한 채 고유값 문제를 한 번 풀면 각 상태의 에너지와 파동함수를 얻습니다. 밀도를 다시 수렴시킬 필요는 없지만, 사슬 전체의 행렬을 대각화하는 데는 비용이 듭니다.[2,3]
+
+이 비용을 줄이는 한 가지 방법이 [겹치는 조각법(overlapping fragments method, OFM)](../../computational-science/model-reduction/overlapping-fragments-method.md)입니다. 관심 있는 에너지 범위에 맞춰 각 조각에서 궤도를 골라 기저로 쓰면, 더 작은 행렬로 전체 계의 상태를 근사할 수 있습니다.[3,5]
+
 ## 4. 버퍼 크기에 따른 오차와 계산 비용
 
 ### (1) 80자리 사슬에서 구한 40번 자리의 전자 수
@@ -58,7 +64,7 @@ $$
 80자리 전체를 계산한 기준값은 **0.281501**입니다. 버퍼 없이 40번과 41번만 포함하면 **0.276393**, 양옆에 한 자리씩 더해 39번부터 42번까지 포함하면 **0.306260**입니다. 이웃을 더 넣었는데도 처음에는 오히려 기준값에서 멀어졌습니다. 버퍼를 계속 넓히면 값이 기준선 위아래로 오가는 폭이 줄어듭니다. 양옆에 여덟 자리씩 넣으면 **0.281286**으로, 전체 사슬의 값에 가까워집니다.
 
 <figure markdown="span">
-![한쪽 버퍼를 0자리에서 16자리까지 늘리면 40번 자리의 전자 수가 기준선 위아래로 오가다가 전체 사슬에서 구한 값에 가까워집니다.](images/buffer-convergence.png)
+![한쪽 버퍼를 0자리에서 16자리까지 늘리면 40번 자리의 전자 수가 기준선 위아래로 오가다가 전체 사슬에서 구한 값에 가까워집니다.](images/dac-buffer-convergence.png)
 <figcaption markdown="1">그림 1. 버퍼 폭에 따른 40번 자리의 전자 수. 가로축은 중심 영역의 한쪽에 더한 자리 수입니다. 수평 점선은 80자리 전체에서 구한 기준값입니다. 각 점이 점선에 가까울수록 오차가 작습니다.</figcaption>
 </figure>
 
@@ -74,7 +80,7 @@ $$
 
 사슬의 작은 구간만으로 전자 밀도를 계산할 수 있는지는 그 구간의 경계가 중심부에 얼마나 영향을 미치는지에 달려 있습니다. 그래서 버퍼를 포함해 전자 상태를 구하고, 중심부의 밀도가 버퍼 폭에 따라 얼마나 변하는지 확인합니다. 여러 구간의 밀도를 합칠 때는 같은 위치를 거듭 세지 않도록 가중치를 주고, 공통 화학 퍼텐셜을 조절해 전체 전자 수를 맞춥니다. 사슬이 길어져도 각 부분계의 크기를 유지할 수 있다면 원하는 정확도를 유지하면서 대각화 비용을 줄일 수 있습니다.[2,3]
 
-이어서 읽을 글 · [Charge equilibration (QEq)](../../computational-materials-science/molecular-simulation/charge-equilibration.md)
+이어서 읽을 글 · [Charge equilibration (QEq)](../molecular-simulation/charge-equilibration.md)
 
 ## 6. 참고문헌
 
@@ -82,3 +88,4 @@ $$
 2. J. Chen and J. Lu, “Analysis of the divide-and-conquer method for electronic structure calculations,” *Mathematics of Computation* **85**, 2919–2938 (2016). [DOI](https://doi.org/10.1090/mcom/3066) · [저자 원고](https://arxiv.org/html/1411.0066)
 3. S. Yamada, F. Shimojo, R. Akashi, and S. Tsuneyuki, “Efficient method for calculating spatially extended electronic states of large systems with a divide-and-conquer approach,” *Physical Review B* **95**, 045106 (2017). [DOI](https://doi.org/10.1103/PhysRevB.95.045106)
 4. E. Prodan and W. Kohn, “Nearsightedness of electronic matter,” *Proceedings of the National Academy of Sciences* **102**, 11635–11638 (2005). [DOI](https://doi.org/10.1073/pnas.0505436102)
+5. N. Vukmirović and L.-W. Wang, “Overlapping fragments method for electronic structure calculation of large systems,” *The Journal of Chemical Physics* **134**, 094119 (2011). [DOI](https://doi.org/10.1063/1.3560956)

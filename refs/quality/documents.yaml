@@ -117,6 +117,52 @@ documents:
       updated_at: '2026-10-17'
       from_source_hash: 1c85d3f16ebb22094f7901b1785792613e02c1c4fbe9c718769acca00e537dfa
       to_source_hash: 793990d72ba3e11c567847952b50d9f52eced84012ed08d53e77a9cfa99071cd
+- path: docs/computational-materials-science/electronic-structure/divide-and-conquer.md
+  topic: Divide-and-conquer electronic structure calculations
+  scope: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를 계산하고, 각 구간에 이웃 원자를 얼마나 포함하느냐에 따라 정확도와 계산량이 어떻게 달라지는지 살펴봅니다.
+  kind: article
+  group: computational-materials-science / electronic-structure
+  hashes:
+    source: 215310955627de839986ddfbb2cef4108cbbfd0ff5f80b20655335ed86daeeba
+    content: 5211ac9f11f36844c4a68b73ad25b3f26bb517a1e88b12aa7c39f6e6bb905506
+    outline: f06a9f82a1890ccdddfdd8896d44416c18a63605b9a6cf002731636231fa06c0
+    presentation: c49c7f84cbd4f74d4a0c5cc206e99036367e37201048720bd7cd42df06f5430d
+  metrics:
+    characters: 4111
+    explanatory_elements:
+      total: 3
+      figures: 2
+      tables: 0
+      equations: 1
+      code_blocks: 0
+  automatic_check: pass
+  issues: []
+  assets:
+    docs/computational-materials-science/electronic-structure/images/dac-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+    docs/computational-materials-science/electronic-structure/images/dac-buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+  review:
+    status: pass
+    scope: facts
+    coverage: changes
+    rubric_version: 4
+    reviewed_at: '2026-12-02'
+    model:
+      name: ''
+      reasoning_effort: ''
+      source: ''
+    source_hash: 215310955627de839986ddfbb2cef4108cbbfd0ff5f80b20655335ed86daeeba
+    content_hash: 5211ac9f11f36844c4a68b73ad25b3f26bb517a1e88b12aa7c39f6e6bb905506
+    outline_hash: f06a9f82a1890ccdddfdd8896d44416c18a63605b9a6cf002731636231fa06c0
+    assets:
+      docs/computational-materials-science/electronic-structure/images/dac-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+      docs/computational-materials-science/electronic-structure/images/dac-buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+    evidence_path: refs/quality/evidence/9e298bd49659d28525636f80514688a6ea09d720bf2a68f0875f3a5ebad594cf.yaml
+    finding_counts:
+      supported: 5
+      mismatch: 0
+      insufficient: 0
+      inaccessible: 0
+    summary: 달라진 밀도와 개별 고유상태의 관계, 고정 밀도 후처리 및 OFM을 원 연구와 대조했다. 관련 비용의 적용 범위, 새 서지, 그림과 문서 경로를 확인했다. 다섯 검토 항목을 supported로 판정한다.
 - path: docs/computational-materials-science/electronic-structure/electron-localization-function.md
   topic: 'Electronic structure: Electron localization function'
   scope: ELF의 같은 스핀 조건부 쌍확률 유도, 균일 전자기체 정규화, 위상적 basin 분석과 실제 계산의 해석 한계를 설명
@@ -416,12 +462,12 @@ documents:
   kind: index
   group: computational-materials-science
   hashes:
-    source: bfa4644110288b2233e022f129bf68ddd9ff8470415fd2148ba177fcb37408b3
-    content: b135885eb41e877fae09141abdf8bd2b83516210aaa5a98515958d03db083f29
+    source: 1764f9660a43f6c421216ce3021f2de0fb460b39c933af4145d397ad44921934
+    content: b37e27affdd8bf649a0e1e8601ed11c696e4095a1f244fe40e7e918b15bc7b3f
     outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
     presentation: b18d363f1b31d7b36ca17a3fa7737d092e64ce862f3253429c15837a66d901c1
   metrics:
-    characters: 255
+    characters: 263
     explanatory_elements:
       total: 0
       figures: 0
@@ -436,17 +482,40 @@ documents:
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
 - path: docs/computational-materials-science/index.md
   topic: Material science
-  scope: Material science 영역에서는 원자·전자 수준의 계산 방법을 이용하여 재료의 구조와 물성을 해석하는 이론을 다룬다. 문서는 electronic structure, excited-state physics,
-    molecular simulation, defect physics, semiclassical transport 및 quantum transport로 구분되어 있다.
+  scope: Material science에서는 원자와 전자 수준에서 재료의 구조와 물성을 계산하는 방법을 다룬다.
   kind: index
   group: computational-materials-science
   hashes:
-    source: 05db0e1566ab8a72a345dfcd9c154b1a0005fc753915c8cbbaa626e2018b1bb7
-    content: e377c4dddb051311e1be3237d8a429aa6bd26dddd4ee1d0268e57767ac018143
-    outline: 4eb979ec28f5852c2a01d3b8e903a54c040158bc407ee0fdf48cb3d1d555564e
+    source: b910ac601bb0086bf27d5210c9e8637007c9ca581428334a7903d1ed7575a3ee
+    content: d975279cd4bad7e7157c84794f5006635d7df7883bb09cb7797c7756ac57f2d5
+    outline: 63e869162b58dd051e15e4714c27fbd07d4ef675518e2e454dffdc1a7a74e083
     presentation: 3223b442b42047b9373f1c05df70122c7e445eb21149391fb8d59db72aa2d6aa
   metrics:
-    characters: 752
+    characters: 698
+    explanatory_elements:
+      total: 0
+      figures: 0
+      tables: 0
+      equations: 0
+      code_blocks: 0
+  automatic_check: pass
+  issues: []
+  assets: {}
+  review:
+    status: excluded
+    reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
+- path: docs/computational-materials-science/inelastic-scattering-and-dephasing/index.md
+  topic: Inelastic scattering and dephasing
+  scope: 전자–포논 결합, 비탄성 전자 수송, Büttiker probe 모형을 다룬 글을 모았다.
+  kind: index
+  group: computational-materials-science
+  hashes:
+    source: f847551e47ff4ac529dbd2f815d49c9a20fce1d72ea9baab1836bb641b77da44
+    content: 27048a4b4ae1299e8cda51c7c108a57d03a71f508409595e4378341b36a3dc7f
+    outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
+    presentation: a61ac5513f54b84a65bfd8ab4729d77588827d7e4de0b5d9b8bdd93c8df46df8
+  metrics:
+    characters: 300
     explanatory_elements:
       total: 0
       figures: 0
@@ -600,8 +669,8 @@ documents:
   kind: article
   group: computational-materials-science / molecular-simulation
   hashes:
-    source: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
-    content: 07674540a829723ac44a63ce38e6722efb064ed56c80daf7d583a8b45fbce14e
+    source: 68a5b71ed959b287b44a6c8a290852e9c0cc7c40d0f4ffc7ea843f8ffdbf4b42
+    content: 2dcfdd3475d47f2952db55d68454083d20054d215b3105378c710a551c6ce5d9
     outline: 9f542af445ab9d61eda3fb705e84f79d5f2ef13cc18fbbf38e8733ee69b52997
     presentation: 082fdb59efd15c12999e9167672e461cda26b1311a839b925f1bfe2c843f5db9
   metrics:
@@ -627,8 +696,8 @@ documents:
       name: ''
       reasoning_effort: ''
       source: ''
-    source_hash: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
-    content_hash: 07674540a829723ac44a63ce38e6722efb064ed56c80daf7d583a8b45fbce14e
+    source_hash: 68a5b71ed959b287b44a6c8a290852e9c0cc7c40d0f4ffc7ea843f8ffdbf4b42
+    content_hash: 2dcfdd3475d47f2952db55d68454083d20054d215b3105378c710a551c6ce5d9
     outline_hash: 9f542af445ab9d61eda3fb705e84f79d5f2ef13cc18fbbf38e8733ee69b52997
     assets: *id001
     evidence_path: refs/quality/evidence/4ac473bd66a1209dc81951276254a80fb2181c753729818a936a6c8386c64adf.yaml
@@ -663,8 +732,8 @@ documents:
       summary: 신규 본문 전체, 2개 그림의 실제 파일과 캡션, 참고문헌 4편을 확인했다. 가상 예제의 부호·곡률·두 극한의 에너지·전하합과 기울기가 원문 정의 및 독립 계산과 일치한다. 모든 항목 supported.
     polish:
       updated_at: '2026-12-02'
-      from_source_hash: 53e0ac4e55b29673e5dc8a59ec31cf35d8e61d61b10a5ebff8858e0b9f45dc5e
-      to_source_hash: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
+      from_source_hash: fff72ce4575556917556633e7351cb74fc5f000c838187d5be56a21c981d30a9
+      to_source_hash: 68a5b71ed959b287b44a6c8a290852e9c0cc7c40d0f4ffc7ea843f8ffdbf4b42
 - path: docs/computational-materials-science/molecular-simulation/index.md
   topic: Molecular simulation
   scope: Molecular simulation의 이론적 배경과 검증된 입문 문서를 연결하는 주제 인덱스
@@ -1166,116 +1235,51 @@ documents:
       to_source_hash: 5e323a7b60671650dd826219611d07451bb1eface966497f656d0f241c580d89
 - path: docs/computational-materials-science/quantum-transport/buttiker-probe-method.md
   topic: Büttiker probe method
-  scope: 세 단자 모형에서 Büttiker probe의 흡수·재주입, dephasing·voltage 영전류 조건과 전자 전류의 수치 검증을 설명한다.
+  scope: 두 전극 사이의 소자에 가상 프로브를 두는 이유와 두 가지 영전류 조건을 설명하고, 프로브 결합을 정하는 방법을 포논 산란 계산과 비교합니다.
   kind: article
   group: computational-materials-science / quantum-transport
   hashes:
-    source: c34f22dd5616f35e7a60263b4c3ebb4eaf4d4f10bf8efe3b5fe3f2f4ef114555
-    content: 077509b387546f618431a2952d423724b55bea166c2dd4215bfd3df1525936c3
-    outline: a45316f442b08ae2c88e344343a0f0090b169a2d683b805529953840b50fae82
-    presentation: 46a0817daa3a4ae1288900e5cc4ff4621dfc7951bcd5121f67825a21d6ac4350
+    source: 550578c3977540471527b23eb8dfe51f710906a0d747eb56c072c34d892b96b7
+    content: 18d7d6c830aca2da48056e52ec895f9eb48619811682a0f841a0f65edde2b24d
+    outline: 0ce76dd608f89c8f893eb6644ef6ff5de5b69a5130bf73d83e2a29be5f04b80c
+    presentation: ad6fa44cc33a4a916812c457e3df57fa561ab3a0fd310c0394468f32b8a54b3b
   metrics:
-    characters: 10312
+    characters: 4624
     explanatory_elements:
-      total: 29
-      figures: 1
-      tables: 2
-      equations: 25
-      code_blocks: 1
+      total: 4
+      figures: 2
+      tables: 0
+      equations: 2
+      code_blocks: 0
   automatic_check: pass
   issues: []
+  assets:
+    docs/computational-materials-science/quantum-transport/images/probe-three-terminal-topology.png: dbcf54f0b7929709fcd14bf05d5911e0906e23fb2a384b2157377b0bd85e0b5a
+    docs/computational-materials-science/quantum-transport/images/probe-occupation-comparison.png: 42412b986dbc0f3bef464cdc44e8367d34b13f951a7011f3ea723b00488abc7d
   review:
     status: pass
-    scope: full
+    scope: facts
+    coverage: full
+    rubric_version: 4
+    reviewed_at: '2026-12-02'
     model:
       name: ''
       reasoning_effort: ''
       source: ''
-    reviewed_at: '2026-10-16'
-    rubric_version: 3
-    content_hash: 077509b387546f618431a2952d423724b55bea166c2dd4215bfd3df1525936c3
-    outline_hash: a45316f442b08ae2c88e344343a0f0090b169a2d683b805529953840b50fae82
-    points: 100.0
-    area_percent:
-      A: 100.0
-      B: 100.0
-      C: 100.0
-    compliance:
-      D1: pass
-      D2: pass
-      D3: pass
-      D4: pass
-      D5: pass
-      D6: pass
-    critical_zero_failures: []
-    forced_revise: []
-    critical_questions:
-      dependency_chain: 저장고의 흡수·재주입을 방향성 전류로 정식화한 뒤 두 제약을 풀고 다중 probe와 미시적 산란 비교로 확장한다.
-      reader_blocker: 전류 부호와 transmission 화살표가 첫 난점이지만 도입 정의와 outgoing/incoming 설명으로 해소한다.
-      strongest_revise_case: 한국어 윤문으로 부호·조건·적용 범위가 달라질 위험을 diff와 식에서 검토했으나 의미 변화가 없다. 기존 근거의 source SHA 일치와 불변 수식·코드를 확인했다.
-    summary: 독립 전체 읽기와 초기 발견을 먼저 기록하고 불변 과학 주장에 한해 기존 직접 출처 증거를 재사용했다. 표현 변경은 과학 의미를 유지한다. 현재 benchmark와 메인의 등록 전 검사·strict-render
-      증거를 대조했으며 최종 게시 검증은 메인 책임이다. 독립 참고문헌 담당의 동일 SHA 결과와 대조한 뒤에도 미해결 지적은 없다.
-    quantitative:
-      passed: true
-      level: topic_group
-      peer_count: 9
-      characters:
-        actual: 10124
-        peer_average: 10607.0
-        minimum: 8485.6
-      explanatory_elements:
-        actual: 29
-        peer_average: 31.33
-        minimum: 25.07
-    evidence_path: refs/quality/evidence/be5e108a58a1e32b5e0bf443fea616f9c50710b6135980349e59748c71df2add.yaml
-    scientific_review:
-      status: pass
-      scope: full
-      model:
-        name: ''
-        reasoning_effort: ''
-        source: ''
-      reviewed_at: '2026-10-16'
-      rubric_version: 3
-      content_hash: 2cc249ba6bf6c7045c4bab728cc452282f2b7861ff51239bccbf8f0d41ea119f
-      outline_hash: a45316f442b08ae2c88e344343a0f0090b169a2d683b805529953840b50fae82
-      points: 100.0
-      area_percent:
-        A: 100.0
-        B: 100.0
-        C: 100.0
-      compliance:
-        D1: pass
-        D2: pass
-        D3: pass
-        D4: pass
-        D5: pass
-        D6: pass
-      critical_zero_failures: []
-      forced_revise: []
-      critical_questions:
-        dependency_chain: 저장고의 흡수·재주입을 방향성 전류로 정식화한 뒤 두 제약을 풀고 다중 probe와 미시적 산란 비교로 확장한다.
-        reader_blocker: 전류 부호와 transmission 화살표가 첫 난점이지만 도입 정의와 outgoing/incoming 설명으로 해소한다.
-        strongest_revise_case: 한국어 윤문으로 부호·조건·적용 범위가 달라질 위험을 diff와 식에서 검토했으나 의미 변화가 없다. 기존 근거의 source SHA 일치와 불변 수식·코드를 확인했다.
-      summary: 독립 전체 읽기와 초기 발견을 먼저 기록하고 불변 과학 주장에 한해 기존 직접 출처 증거를 재사용했다. 표현 변경은 과학 의미를 유지한다. 현재 benchmark와 메인의 등록 전 검사·strict-render
-        증거를 대조했으며 최종 게시 검증은 메인 책임이다. 독립 참고문헌 담당의 동일 SHA 결과와 대조한 뒤에도 미해결 지적은 없다.
-      quantitative:
-        passed: true
-        level: topic_group
-        peer_count: 9
-        characters:
-          actual: 10124
-          peer_average: 10607.0
-          minimum: 8485.6
-        explanatory_elements:
-          actual: 29
-          peer_average: 31.33
-          minimum: 25.07
-      evidence_path: refs/quality/evidence/be5e108a58a1e32b5e0bf443fea616f9c50710b6135980349e59748c71df2add.yaml
-    polish:
-      updated_at: '2026-10-17'
-      from_source_hash: 795dde5fbf98cf21e5a7c23d16977cc76748f28af895654b1734d8f14e021a66
-      to_source_hash: c34f22dd5616f35e7a60263b4c3ebb4eaf4d4f10bf8efe3b5fe3f2f4ef114555
+    source_hash: 550578c3977540471527b23eb8dfe51f710906a0d747eb56c072c34d892b96b7
+    content_hash: 18d7d6c830aca2da48056e52ec895f9eb48619811682a0f841a0f65edde2b24d
+    outline_hash: 0ce76dd608f89c8f893eb6644ef6ff5de5b69a5130bf73d83e2a29be5f04b80c
+    assets:
+      docs/computational-materials-science/quantum-transport/images/probe-three-terminal-topology.png: dbcf54f0b7929709fcd14bf05d5911e0906e23fb2a384b2157377b0bd85e0b5a
+      docs/computational-materials-science/quantum-transport/images/probe-occupation-comparison.png: 42412b986dbc0f3bef464cdc44e8367d34b13f951a7011f3ea723b00488abc7d
+    evidence_path: refs/quality/evidence/cca2d8b15d0116b93d31a9d33d820e6a962205b2856ab9a4f81feed2e3478907.yaml
+    finding_counts:
+      supported: 12
+      mismatch: 0
+      insufficient: 0
+      inaccessible: 0
+    summary: 본문 전체, 두 PNG, 8개 서지를 각각 원문·계산과 대조했다. 모든 항목 supported. 이전 검토의 통과 판정이나 주장 근거는 승계하지 않았다. 특정 연구의 모형 수치는 그 구조 및 가정에
+      한하여 확인했다.
 - path: docs/computational-materials-science/quantum-transport/carrier-mobility.md
   topic: 'BTE: Carrier mobility from first principles'
   scope: 전자구조와 electron–phonon coupling에서 저전계 carrier mobility를 계산하는 Boltzmann transport workflow, 근사 계층과 mean free path 해석
@@ -1616,16 +1620,16 @@ documents:
       to_source_hash: 953df270e4598eae2d869633de0e22f0571b38d8df2433da99cb74620e884af3
 - path: docs/computational-materials-science/quantum-transport/index.md
   topic: Quantum transport
-  scope: Coherent transport에서 DFT-NEGF와 비탄성 전자 수송까지 학습 순서로 연결하는 주제 인덱스
+  scope: 결맞음 수송과 NEGF를 소개하고 전극과 소자의 Green's function 계산 방법을 안내한다.
   kind: index
   group: computational-materials-science
   hashes:
-    source: 97fb4dfa26014c413332bdc71e58abb12e06e2667137f4c62d271acee6bda3c9
-    content: 9b9b2cae62c92c1dfa2edd923e41731579ac2168cca3f5aef2e249aaf1c7969b
+    source: a95270fcc6ce12480e961ca0eba5ec0b616f35c5920c968dfbf42e3381ef5a96
+    content: 6d7fc4f25512b1f530926167481b62c7b66e097d656c46a5678bbe0fd0c20f09
     outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
-    presentation: a4d49f4b9c6178a300efe0344614c1434834b55d4d15dd0666a7e6898ceead60
+    presentation: 798f4263d23ccd6da95c47afe0c514a445ec42c1c6a5ff45984299111291c7f3
   metrics:
-    characters: 407
+    characters: 363
     explanatory_elements:
       total: 0
       figures: 0
@@ -1634,6 +1638,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
+  assets: {}
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
@@ -2141,12 +2146,12 @@ documents:
   kind: index
   group: computational-materials-science
   hashes:
-    source: 4a4824bef53224672820c7591dc3bfd13656af98c1a42ddab38fa5061214f69f
-    content: d91f0bf5e784be341d9c848c9536c25a3a41467636d191564671ae9b1d80c3e6
+    source: b536967880c7ec836da8299c28a450b6f7be63622ed38dabaf6a8b4f9607afda
+    content: abc018463428d08950ab96fba9fbec4bacaf294febec404d5f5a35780a74a171
     outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
     presentation: 329309552de7329d580f0280bc2b9844e723d521f41b071edb1d0d2a46a2b5d1
   metrics:
-    characters: 293
+    characters: 343
     explanatory_elements:
       total: 0
       figures: 0
@@ -2155,6 +2160,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
+  assets: {}
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
@@ -2656,101 +2662,6 @@ documents:
       updated_at: '2026-10-17'
       from_source_hash: f78253f358cbdb47a5c4bb5d23d6277180769345ce016f5268b3b5a3a8d9ba7c
       to_source_hash: c1592503001aff48931980bafe41bf4121a35ee39b6bcf0a90a60d2c1ce57a65
-- path: docs/computational-science/divide-and-conquer/index.md
-  topic: Divide-and-conquer methods
-  scope: 전자구조 계산에서 공간을 부분계로 나누는 분할 정복법의 원리와 계산 예제를 안내합니다.
-  kind: index
-  group: computational-science
-  hashes:
-    source: 4cbc5e4294c54e6710ef484a7df7b84a65e62357ecc2283c406e48768eeb271d
-    content: c1c19746c0ce9b5925a262cce4d67286e29bc7ac00e18b7bb18c25a43f266d0c
-    outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
-    presentation: c0d7ea2fd119c0dd7b880d3ba5451ed4b203ee462baab519dd813ad4dd6aaf8e
-  metrics:
-    characters: 125
-    explanatory_elements:
-      total: 0
-      figures: 0
-      tables: 0
-      equations: 0
-      code_blocks: 0
-  automatic_check: pass
-  issues: []
-  assets: {}
-  review:
-    status: excluded
-    reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
-- path: docs/computational-science/divide-and-conquer/method.md
-  topic: Divide-and-conquer electronic structure calculations
-  scope: 긴 원자 사슬을 여러 구간으로 나누어 전자 밀도를 계산하고, 각 구간에 이웃 원자를 얼마나 포함하느냐에 따라 정확도와 계산량이 어떻게 달라지는지 살펴봅니다.
-  kind: article
-  group: computational-science / divide-and-conquer
-  hashes:
-    source: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
-    content: a35348a5f3cb1d19cdcfb989535e19c8c6fa720b646350f3cff110a63fac3b63
-    outline: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
-    presentation: 7139f3bcdf4f58afbbb34838c54a8a0ed7b0c38b78e0a23b62435672be8cf9b9
-  metrics:
-    characters: 3821
-    explanatory_elements:
-      total: 3
-      figures: 2
-      tables: 0
-      equations: 1
-      code_blocks: 0
-  automatic_check: pass
-  issues: []
-  assets: &id002
-    docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
-    docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
-  review:
-    status: pass
-    scope: facts
-    coverage: full
-    rubric_version: 4
-    reviewed_at: '2026-12-02'
-    model:
-      name: ''
-      reasoning_effort: ''
-      source: ''
-    source_hash: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
-    content_hash: a35348a5f3cb1d19cdcfb989535e19c8c6fa720b646350f3cff110a63fac3b63
-    outline_hash: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
-    assets: *id002
-    evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
-    finding_counts:
-      supported: 10
-      mismatch: 0
-      insufficient: 0
-      inaccessible: 0
-    summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
-    scientific_review:
-      status: pass
-      scope: facts
-      coverage: full
-      rubric_version: 4
-      reviewed_at: '2026-12-02'
-      model:
-        name: ''
-        reasoning_effort: ''
-        source: ''
-      source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
-      content_hash: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
-      outline_hash: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
-      assets:
-        docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
-        docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
-      evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
-      finding_counts:
-        supported: 10
-        mismatch: 0
-        insufficient: 0
-        inaccessible: 0
-      summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
-    polish:
-      updated_at: '2026-12-02'
-      from_source_hash: 0ee9095ef315e7ee6666f0723ba8fa60a5d9a964e640b2c712257c3c1f5ef349
-      to_source_hash: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
 - path: docs/computational-science/geometric-deep-learning/crystal-graph-convolutional-neural-networks.md
   topic: 'Geometric deep learning: Crystal graph convolutional neural networks'
   scope: CGCNN의 주기 결정 그래프, gated convolution, pooling, PyTorch 구현과 재현 규약을 설명
@@ -3112,12 +3023,12 @@ documents:
   kind: index
   group: computational-science
   hashes:
-    source: 40d7c9128ab867134bf6c7f3665fd999e515b634366dc60c6a7f00a971b1031c
-    content: d531d6e245e5a50e7029cc97694fd12db8faab85a772c3ecbac1edd0e6422b77
-    outline: 5fbfd4ec2de8834f96e0379cf6423a8e18176809ec1c4f220974f3e473130271
+    source: 6931b99455c0cb1e1d6879c492b9582dd34179b709f8061de9f7cb73e980af40
+    content: 2def7a36d3325f723b8d18741621fe8ab469dc0d116d547183d8e3c5b70c15ea
+    outline: 189cc349667be7a96cb7ff361201b0251e212ed89e06c05af9903143e7cba2ee
     presentation: 2d197adcfedffd6e945acf2348a6b0824cc4a703abeb84fbc366f2dca9d59dea
   metrics:
-    characters: 719
+    characters: 644
     explanatory_elements:
       total: 0
       figures: 0
@@ -6543,7 +6454,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets: &id003
+  assets: &id002
     docs/device-physics/semiconductor-process/images/evaporation-chamber.jpg: aee5bcbdfb6a1daba17c67dbf58f85a42d6091b8babe3ba0e03ddbf575d2fe52
     docs/device-physics/semiconductor-process/images/thermal-cvd-reactor.svg: 126d1a10270d8fb07e706b3cea8fc671476dce4fabb0881847e5debb54dba008
     docs/device-physics/semiconductor-process/images/ald-basics-illustration.svg: dd046f422f52e81de5069186ee3c15bb71d26824343cf784c0a6d87dbc0a3f3d
@@ -6560,7 +6471,7 @@ documents:
     source_hash: 7c3283db279195bb2fb51ecf0640ae3738acdb1824b7ac735b967af81cc80587
     content_hash: b68e064513dcdef2918f646d3caa8397334c73e142ba3a5fa75cef3d4cc7cc5b
     outline_hash: 1cb8b8cb14ab9694cfb9a4fe57bf4ce0500d6b40bd3e0c3d7d528b5f44e0c784
-    assets: *id003
+    assets: *id002
     evidence_path: refs/quality/evidence/94dd4b2cbf282558b074b8931f9678b8363d2547a8a4afaf08d9fa432e6fc2d6.yaml
     finding_counts:
       supported: 12

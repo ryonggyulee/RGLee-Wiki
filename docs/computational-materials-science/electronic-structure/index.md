@@ -8,11 +8,10 @@ description: Electronic structure의 이론과 분석 방법 문서를 연결하
 
 관련 기저 구성·축소 방법은 [Wannier functions](../../computational-science/model-reduction/wannierization.md)에서 다룬다.
 
-큰 계를 여러 영역으로 나누어 전자 밀도를 계산하는 방법은 [전자구조 계산의 분할 정복법](../../computational-science/divide-and-conquer/method.md)에서 다룬다.
-
 ## 문서 목록
 
 - [Hartree–Fock method](hartree-fock-method.md)
 - [Density functional theory](density-functional-theory.md)
 - [Exchange–correlation functionals](exchange-correlation-functionals.md)
+- [Divide-and-conquer electronic structure calculations](divide-and-conquer.md)
 - [Electron localization function](electron-localization-function.md)

@@ -1,0 +1,140 @@
+page: docs/computational-materials-science/electronic-structure/divide-and-conquer.md
+hashes:
+  source: 215310955627de839986ddfbb2cef4108cbbfd0ff5f80b20655335ed86daeeba
+  content: 5211ac9f11f36844c4a68b73ad25b3f26bb517a1e88b12aa7c39f6e6bb905506
+  outline: f06a9f82a1890ccdddfdd8896d44416c18a63605b9a6cf002731636231fa06c0
+  presentation: c49c7f84cbd4f74d4a0c5cc206e99036367e37201048720bd7cd42df06f5430d
+assets:
+  docs/computational-materials-science/electronic-structure/images/dac-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+  docs/computational-materials-science/electronic-structure/images/dac-buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+rubric_version: 4
+assessment:
+  scope: facts
+  source_hash: 215310955627de839986ddfbb2cef4108cbbfd0ff5f80b20655335ed86daeeba
+  assets:
+    docs/computational-materials-science/electronic-structure/images/dac-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+    docs/computational-materials-science/electronic-structure/images/dac-buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+  model:
+    name: ''
+    reasoning_effort: ''
+    source: ''
+  coverage:
+    mode: changes
+    baseline_source_hash: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
+    checked:
+    - 1절 끝 개별 고유상태와 밀도의 관계
+    - 3절 (3) 전체 Hamiltonian의 고정 밀도 후처리 및 OFM의 기저와 대상 상태
+    - 참고문헌 5의 서지 및 본문 인용 2·3·5의 역할
+    - 바뀐 내부 링크 세 곳의 목적지, 두 PNG와 캡션
+    dependencies:
+    - 3절 (2)의 DaC 자기일관 밀도와 이후 고정 퍼텐셜의 선형 고유값 문제
+    - 통상적인 밀도 의존 Kohn–Sham 퍼텐셜, 주어진 이온 배치와 경계 조건
+    - 4절 (2)의 조밀 대각화 계산량과 5절의 부분계 대각화 비용 범위
+    reused_evidence:
+    - path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
+      sha256: de3f8e9b5a84d244e4fbf4696427fa04eb33f72de074b64aeafb3d602b99f34b
+      scope: 이전 경로 docs/computational-science/divide-and-conquer/method.md의 마지막 pass와 git show HEAD로 복원한 원본의 SHA가 일치한다. 마지막
+        pass가 승계한 전체 사실 검토에서 도입·국소성 조건·중심과 버퍼·공통 점유·밀도 조립·SCF·사슬 모형의 수치와 갭 조건·부분계 연산량·요약·참고문헌 1–4·두 도판에 관한 근거가 그대로 적용된다. 해당
+        문장 및 캡션의 차이를 확인하고 1절의 개별 상태 설명과 3절 (3)의 새 주장만 별도로 검증했다.
+  findings:
+  - id: density-versus-orbitals
+    claim: 여러 궤도 기여의 합인 국소 밀도에서 개별 확장 고유상태의 공간 모양을 바로 읽을 수 없다.
+    locations:
+    - 1절 둘째 문단
+    - 3절 (3) 첫째 문단
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: arXiv:1411.0066 §2.1 식 (2.6) 앞뒤 및 §2.2
+      supports: 밀도는 점유 고유함수의 절대제곱 합이며 전체 영역의 고유함수를 모두 구하는 단계를 DaC에서 생략할 수 있다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: arXiv:1611.06295 §I 두 번째 문단 및 §II.A 식 (1)
+      supports: 밀도 조립과 확장 단일입자 상태의 획득을 구분하고 전자를 마친 뒤의 후처리를 설명한다.
+    check: 동일 점유의 직교 궤도 두 개를 (ψ₁±ψ₂)/√2로 바꾸어도 두 절대제곱의 합은 같다. 따라서 합만으로 두 항의 공간 모양을 분리할 수 없다. 고유궤도를 선별하는 조건은 전체 Hamiltonian의
+      방정식에서 추가된다.
+    assumptions: 예시의 회전된 궤도가 원래 비축퇴 Hamiltonian도 대각화한다는 전제는 쓰지 않았다. 문장은 밀도 그래프에서의 직접 판독에 관한 것이다.
+  - id: fixed-density-postprocessing
+    claim: DaC 밀도로 전체 Kohn–Sham Hamiltonian을 구성한 뒤 한 차례 고유값 문제를 풀어 그 연산자의 상태와 에너지를 얻을 수 있고, 전체 행렬의 직접 대각화에는 비용이 든다.
+    locations:
+    - 3절 (2) 마지막 문단
+    - 3절 (3) 첫째 문단
+    - 4절 (2)
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: arXiv:1611.06295 §I 두 번째 문단
+      supports: 선형 스케일링 계산으로 얻은 밀도에서 통상적인 삼차 비용의 전체 행렬 대각화를 한 번 수행하는 방법을 명시한다.
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: arXiv:1411.0066 §2.1 식 (2.5)–(2.6)과 이어지는 문단
+      supports: 주어진 밀도의 퍼텐셜에 대한 선형 고유값 문제와 밀도를 갱신하는 비선형 반복을 분리하며 통상 직접 대각화 비용을 논한다.
+    - id: 10.1103/PhysRevB.77.165113
+      provenance: Wang, Zhao and Meza 2008
+      locator: Phys. Rev. B 77, 165113-4, §III 끝 문단, 식 (3) 및 Fig. 4
+      supports: LS3DF 전체 퍼텐셜로 CdSe 나노막대 전체의 밴드 가장자리 전자·정공 상태를 folded spectrum 방법으로 구한 독립 사례이다.
+    check: Yamada의 통상적 직접법이 첫 문단과 일치한다. Wang 등의 사례는 고정한 전체 퍼텐셜에서 관심 상태를 별도로 구하는 절차를 뒷받침한다. 4절의 선형 연산량은 부분계 대각화의 합에 한정되어 후처리의
+      전체 대각화 비용과 양립한다.
+    assumptions: 결과는 주어진 이온 배치와 경계에서 근사 DaC 밀도로 구성한 전체 연산자의 고유쌍이다. 한 번 푼다는 말은 밀도 SCF 반복 바깥에서 선형 문제를 한 번 설정한다는 뜻이다.
+  - id: ofm-projection
+    claim: 겹치는 조각에서 고른 궤도를 기저로 써서 대상 에너지 영역의 전체 계 상태를 작은 행렬로 근사할 수 있다.
+    locations:
+    - 3절 (3) 둘째 문단
+    - 연결된 OFM 문서의 도입 및 고정 퍼텐셜 설명
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1063/1.3560956
+      provenance: Vukmirović and Wang 2011
+      locator: arXiv:1011.4764 §I–II 식 (2), §III.B 그림 6, §IV 그림 10 및 §V
+      supports: 겹치는 조각 궤도 기저에서 전체 Hamiltonian 행렬과 겹침 행렬을 구성하며, 상단 가전자 상태에 쓸 조각 궤도 수를 바꾸어 에너지 오차를 검사한다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: arXiv:1611.06295 §I 끝 및 §II.B–C 식 (3)–(6)
+      supports: 별도 구현인 DC-LCFO가 에너지로 고른 조각 궤도에서 작은 기저를 구성하여 전체 상태를 기술한다. 조각 궤도에 의한 차원 축소의 독립 사례이다.
+    check: 전체 이산화 차원 M에 대해 선택한 독립 조각 함수 p개를 열로 모은 B에서 Galerkin 조건은 (B†HB)c=E(B†B)c가 되고 상태는 Bc이다. p<M일 때 풀어야 할 행렬 차원이 작아진다.
+      OFM의 비직교 기저와 Yamada의 중심 투영·직교화 절차를 구별했다.
+    assumptions: 대상 상태를 나타내는 기저를 충분히 남기고 주어진 전체 퍼텐셜을 사용한다. OFM 논문은 전체 퍼텐셜을 charge patching으로 얻었다. 본문은 OFM을 가능한 후처리로 소개하며 원
+      논문이 DaC SCF를 썼다고 귀속하지 않는다.
+  - id: ofm-reference
+    claim: 새 참고문헌 5의 저자, 제목, 권, 논문 번호, 연도와 DOI가 원 연구와 일치한다.
+    locations:
+    - 6절 참고문헌 5
+    category: bibliography
+    status: supported
+    method: source
+    sources:
+    - id: 10.1063/1.3560956
+      provenance: Vukmirović and Wang 2011
+      locator: https://arxiv.org/abs/1011.4764 의 저자·제목과 Journal reference 및 Related DOI, 저자 원고 첫 쪽
+      supports: Nenad Vukmirović와 Lin-Wang Wang, Overlapping fragments method for electronic structure calculation of large
+        systems, J. Chem. Phys. 134, 094119 (2011).
+    check: Vukmirović의 철자와 Wang의 이름 약자, 학술지, 논문 번호, DOI를 대조하고 본문 [3,5]가 참고문헌 번호를 올바르게 가리키는지 확인했다.
+    assumptions: 094119는 논문 번호이다.
+  - id: moved-assets-and-links
+    claim: 옮긴 두 도판은 마지막 검증본과 동일하며 새 상대경로에서 DFT, OFM, QEq 문서가 열리는 위치에 있다.
+    locations:
+    - 요약 그림
+    - 3절 (1)
+    - 3절 (3)
+    - 그림 1
+    - 이어서 읽을 글
+    category: asset
+    status: supported
+    method: source
+    sources:
+    - id: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
+      provenance: 기존 전체 검토의 summary-asset·curve-asset 항목과 추적 PNG의 SHA-256
+      locator: assets, findings 중 summary-asset 및 curve-asset
+      supports: 기존 과학 그림과 캡션의 의미 및 기준 파일 해시를 제공한다.
+    check: 새 경로에서 계산한 두 PNG의 SHA-256이 각각 예전 method-summary.png와 buffer-convergence.png의 해시와 동일하다. 캡션·대체 텍스트는 diff에서 보존되며 세
+      문서 링크 모두 새 본문 기준으로 기존 파일에 연결된다.
+    assumptions: 도판 파일 바이트와 주위 설명이 보존되어 이전 그림 검토가 적용된다.
+  summary: 달라진 밀도와 개별 고유상태의 관계, 고정 밀도 후처리 및 OFM을 원 연구와 대조했다. 관련 비용의 적용 범위, 새 서지, 그림과 문서 경로를 확인했다. 다섯 검토 항목을 supported로 판정한다.

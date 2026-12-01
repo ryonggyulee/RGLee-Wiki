@@ -1,7 +1,7 @@
 schema_version: 2
 rubric_version: 4
 hash_version: 2
-updated_at: '2026-11-26'
+updated_at: '2026-12-02'
 documents:
 - path: docs/computational-materials-science/electronic-structure/density-functional-theory.md
   topic: Density functional theory
@@ -416,12 +416,12 @@ documents:
   kind: index
   group: computational-materials-science
   hashes:
-    source: e787af231c2113143f89fb925dcdeff67552f1e6e5967ac2e9070c00901607f0
-    content: 9761211dfed5f796fa86d57ff43b1852a8d0c88a7cbb1d96c6e3b2cc12107974
+    source: bfa4644110288b2233e022f129bf68ddd9ff8470415fd2148ba177fcb37408b3
+    content: b135885eb41e877fae09141abdf8bd2b83516210aaa5a98515958d03db083f29
     outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
     presentation: b18d363f1b31d7b36ca17a3fa7737d092e64ce862f3253429c15837a66d901c1
   metrics:
-    characters: 213
+    characters: 255
     explanatory_elements:
       total: 0
       figures: 0
@@ -430,6 +430,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
+  assets: {}
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
@@ -2582,6 +2583,76 @@ documents:
       updated_at: '2026-10-17'
       from_source_hash: f78253f358cbdb47a5c4bb5d23d6277180769345ce016f5268b3b5a3a8d9ba7c
       to_source_hash: c1592503001aff48931980bafe41bf4121a35ee39b6bcf0a90a60d2c1ce57a65
+- path: docs/computational-science/divide-and-conquer/index.md
+  topic: Divide-and-conquer methods
+  scope: 전자구조 계산에서 공간을 부분계로 나누는 분할 정복법의 원리와 계산 예제를 안내합니다.
+  kind: index
+  group: computational-science
+  hashes:
+    source: 4cbc5e4294c54e6710ef484a7df7b84a65e62357ecc2283c406e48768eeb271d
+    content: c1c19746c0ce9b5925a262cce4d67286e29bc7ac00e18b7bb18c25a43f266d0c
+    outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
+    presentation: c0d7ea2fd119c0dd7b880d3ba5451ed4b203ee462baab519dd813ad4dd6aaf8e
+  metrics:
+    characters: 125
+    explanatory_elements:
+      total: 0
+      figures: 0
+      tables: 0
+      equations: 0
+      code_blocks: 0
+  automatic_check: pass
+  issues: []
+  assets: {}
+  review:
+    status: excluded
+    reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
+- path: docs/computational-science/divide-and-conquer/method.md
+  topic: Divide-and-conquer electronic structure calculations
+  scope: 원자 사슬을 예로 들어 전자구조 분할 정복법의 부분계와 버퍼, 공통 화학 퍼텐셜, 전자 밀도의 조립을 설명하고 계산 비용과 경계 오차를 비교합니다.
+  kind: article
+  group: computational-science / divide-and-conquer
+  hashes:
+    source: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+    content: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+    outline: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
+    presentation: bc19ed6bba89cca8bc5a3e0c62fbdcb68be0b341099b2978cacc4986c5f8065a
+  metrics:
+    characters: 3525
+    explanatory_elements:
+      total: 3
+      figures: 2
+      tables: 0
+      equations: 1
+      code_blocks: 0
+  automatic_check: pass
+  issues: []
+  assets:
+    docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+    docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+  review:
+    status: pass
+    scope: facts
+    coverage: full
+    rubric_version: 4
+    reviewed_at: '2026-12-02'
+    model:
+      name: ''
+      reasoning_effort: ''
+      source: ''
+    source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+    content_hash: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+    outline_hash: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
+    assets:
+      docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+      docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+    evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
+    finding_counts:
+      supported: 10
+      mismatch: 0
+      insufficient: 0
+      inaccessible: 0
+    summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
 - path: docs/computational-science/geometric-deep-learning/crystal-graph-convolutional-neural-networks.md
   topic: 'Geometric deep learning: Crystal graph convolutional neural networks'
   scope: CGCNN의 주기 결정 그래프, gated convolution, pooling, PyTorch 구현과 재현 규약을 설명
@@ -2943,12 +3014,12 @@ documents:
   kind: index
   group: computational-science
   hashes:
-    source: 6931b99455c0cb1e1d6879c492b9582dd34179b709f8061de9f7cb73e980af40
-    content: 2def7a36d3325f723b8d18741621fe8ab469dc0d116d547183d8e3c5b70c15ea
-    outline: 189cc349667be7a96cb7ff361201b0251e212ed89e06c05af9903143e7cba2ee
+    source: 40d7c9128ab867134bf6c7f3665fd999e515b634366dc60c6a7f00a971b1031c
+    content: d531d6e245e5a50e7029cc97694fd12db8faab85a772c3ecbac1edd0e6422b77
+    outline: 5fbfd4ec2de8834f96e0379cf6423a8e18176809ec1c4f220974f3e473130271
     presentation: 2d197adcfedffd6e945acf2348a6b0824cc4a703abeb84fbc366f2dca9d59dea
   metrics:
-    characters: 644
+    characters: 719
     explanatory_elements:
       total: 0
       figures: 0

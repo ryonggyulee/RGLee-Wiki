@@ -14,6 +14,10 @@ Computational science 영역에서는 machine learning, AI agent 및 수치해�
 - [Mode-space reduction](model-reduction/mode-space-reduction.md)
 - [Overlapping fragments method (OFM)](model-reduction/overlapping-fragments-method.md)
 
+### Divide-and-conquer methods
+
+- [Divide-and-conquer electronic structure calculations](divide-and-conquer/method.md)
+
 ### Geometric deep learning
 
 - [Graph neural networks](geometric-deep-learning/graph-neural-networks.md)

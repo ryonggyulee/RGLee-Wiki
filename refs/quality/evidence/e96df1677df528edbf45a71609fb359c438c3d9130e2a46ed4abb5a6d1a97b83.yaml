@@ -1,0 +1,251 @@
+page: docs/computational-science/divide-and-conquer/method.md
+hashes:
+  source: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+  content: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+  outline: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
+  presentation: bc19ed6bba89cca8bc5a3e0c62fbdcb68be0b341099b2978cacc4986c5f8065a
+assets:
+  docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+  docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+rubric_version: 4
+assessment:
+  scope: facts
+  source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+  assets:
+    docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+    docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+  model:
+    name: ''
+    reasoning_effort: ''
+    source: ''
+  coverage:
+    mode: full
+    baseline_source_hash: null
+    checked:
+    - 제목·description·도입부의 실공간 분할과 기원 및 1절의 국소성·확장 상태
+    - 요약 그림과 2절 중심·버퍼, 중복 없는 분할
+    - 3절 전체 퍼텐셜, 영역의 해, 공통 점유 기준, 가중 조립·전자 수 식과 SCF
+    - 4절 고정 사슬의 스펙트럼, 40번 점유, 버퍼 폭 17개와 전체 사슬 기준선
+    - 4절 갭 조건, 오차 상한, 부분계 대각화의 연산량 및 5절 요약
+    - 6절 네 문헌의 서지, 두 PNG의 내용·제작 출처 및 캡션
+    dependencies:
+    - 공유하는 유효 퍼텐셜과 화학 퍼텐셜, 국소 밀도와 전체 궤도의 구별
+    - 점유 투영자와 중심 자리 번호, 양쪽에 같은 폭의 열린 경계
+    - 일정 정확도에서 제한된 부분계 크기, 갭 정리와 모형 예제의 다른 적용 범위
+    reused_evidence: []
+  findings:
+  - id: spatial-partition
+    claim: Yang은 실공간에서 계를 나누어 밀도를 얻는 방법을 제안했고, 중심 영역을 버퍼와 함께 푼 뒤 중심 기여를 합하는 형태로 구현할 수 있다.
+    locations:
+    - 제목·description
+    - 도입
+    - 2절
+    - 요약 그림
+    - 5절
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevLett.66.1438
+      provenance: Yang 1991
+      locator: APS 원 논문 초록, 1438쪽
+      supports: 실공간 부분계 각각의 밀도를 계산하는 제안을 질소 분자에서 시연한다.
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: arXiv:1411.0066 §2.2 단계 1–4 및 §2.3 식 (2.11–2.12)
+      supports: Yang의 제안을 설명하고 넓은 영역의 고유상태로 안쪽 밀도를 산출한다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: arXiv:1611.06295 §II.A 그림 1과 식 (1–2)
+      supports: 겹치지 않는 중심에 버퍼를 붙이고 각 중심의 밀도를 골라 합하는 독립적 구현이다.
+    check: 삼자리 중심의 양끝에서 원래 이웃과의 두 결합을 보존한다는 설명은 한 자리씩 버퍼를 더한 최근접 사슬의 연결 관계와 맞는다. 초기 원 논문에 뒤의 구체적 구현까지 귀속시키지 않았다.
+    assumptions: 실공간 분할이며, 버퍼를 더한 각 계산은 다른 계산의 버퍼·중심과 겹칠 수 있다.
+  - id: locality-and-states
+    claim: 고정된 화학 퍼텐셜에서 먼 곳의 국소 퍼텐셜 변화가 밀도에 주는 영향은 작아질 수 있으며, 국소 밀도를 취합하는 것과 확장 고유상태를 구하는 것은 서로 다른 계산이다.
+    locations:
+    - 도입 둘째 문단
+    - 1절
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1073/pnas.0505436102
+      provenance: Prodan and Kohn 2005
+      locator: 초록, arXiv:cond-mat/0503124 식 (1) 및 1차원 식 (3–5)
+      supports: 원거리 퍼텐셜 변화에 대한 고정 화학 퍼텐셜의 밀도 응답과 주기계 Bloch 함수의 역할을 구분한다.
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §1, §2.1 식 (2.6) 뒤 및 §2.3
+      supports: 밀도를 구할 때 전체 고유함수는 중간 결과이고 국소 문제로 근사할 수 있다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: APS 초록, 원고 §II.B의 확장 상태 후처리
+      supports: 부분계 궤도로 전체 Hamiltonian을 구성하여 확장 궤도를 구한다.
+    check: 멀리서 퍼텐셜을 바꾼다는 조건과 고정 화학 퍼텐셜을 명시했다. 국소성은 오차 포락선에 관한 원리로 개별 경우의 단조 감소나 각 파동함수의 국소화를 요구하지 않는다.
+    assumptions: 유효 퍼텐셜의 변화가 먼 곳에 국한되고 에너지 영점이 유지된다.
+  - id: occupied-density
+    claim: 경계를 정한 부분계 해의 점유는 공통 화학 퍼텐셜로 정하며, 음이 아닌 분할 가중치를 곱한 밀도를 합한 뒤 적분한 값으로 전자 수를 맞춘다.
+    locations:
+    - 2절 둘째 문단
+    - 3절 두 소절
+    - 5절
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §2.2 단계 1–4, 식 (2.7–2.9)
+      supports: 분할 함수의 합 1, 경계조건을 준 부분계 해, 전하 평형식과 가중 밀도 조립을 제시한다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: §II.A 식 (1–2) 및 이어지는 전체 전자 수 조건
+      supports: 전체 계 공통의 μ를 ε−μ에 작용하는 Fermi 함수에 쓰고 잘라낸 밀도를 적분해 전체 전자 수를 정한다.
+    check: f=1/(1+exp((ε−μ)/(kBT)))에서 μ에 대한 미분은 f(1−f)/(kBT)≥0이다. 적분 가중치가 음이 아니므로 목표보다 전자가 적을 때 μ를 올리는 방향이 맞다. 같은 두 밀도 n에
+      각각 1/2를 곱하여 더하면 n이다. 단위분할의 특수한 경우가 중심 영역 지시함수이다.
+    assumptions: 유한한 양의 전자 온도에서 부분계 Hamiltonian을 고정한 점유 조정이다. 점유 에너지 부호는 Yamada의 식 (1)과 통상적인 감소 함수로 확인했다.
+  - id: scf
+    claim: 한 반복에서 전체 밀도의 유효 퍼텐셜을 공유하여 부분계를 병렬로 풀 수 있으며, 조립한 밀도를 다음 전체 퍼텐셜과 장거리 정전기장에 반영하고 일치할 때까지 반복한다.
+    locations:
+    - 도입
+    - 3절
+    - 4절 마지막 문단
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §2.1 식 (2.5) 및 그 뒤 Kohn–Sham map, §2.2 도입·단계 2
+      supports: 전체 밀도의 Coulomb 적분과 비선형 고정점 반복, 분할 영역의 병렬성을 제시한다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: §II.A 식 (2) 직후
+      supports: 각 fragment에서 해당 경계항과 전체 계의 밀도로 만든 공통 KS 퍼텐셜을 사용한다.
+    check: 밀도에서 퍼텐셜, 각 영역 고유쌍, 조립 밀도로 돌아오는 순서가 일치한다. 고정 퍼텐셜에서 독립적인 단계와 반복 사이에 공유할 양을 구별했다.
+    assumptions: DFT의 SCF를 수행하는 경우이며, 수치 종료는 정한 허용오차로 평가한다.
+  - id: chain-occupation
+    claim: 80자리 단일 스핀 열린 사슬의 40개 상태가 점유되고, 40번의 점유는 버퍼 0·1·8에서 각각 0.276393·0.306260·0.281286이며 전체 기준 0.281501로 접근한다.
+    locations:
+    - 4절 (1) 모형과 수치 문단
+    - 그림 1·캡션·대체 텍스트
+    - 5절
+    category: scientific
+    status: supported
+    method: calculation
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §2.3 식 (2.11–2.12), §3 식 (3.4–3.5)
+      supports: 지정한 페르미 에너지까지 점유한 상태의 국소 절대제곱 합은 스펙트럼 투영자의 대각 성분이다.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: §II.A 식 (1)
+      supports: 부분계의 상태별 점유와 국소 궤도 진폭의 절대제곱을 곱해 더한다. 수치·파라미터는 위키 예제가 정한 값이다.
+    check: 저자 코드의 대각화와 독립적으로 H=T+D, D의 대각성분 ±a(a=0.5), 최근접 T와 D의 반교환으로 H²=T²+a²I를 적용했다. 점유 투영자는 (I−H(H²)^(-1/2))/2이다. 열린 L자리
+      사슬에서 k=1…L, q=πk/(L+1), T의 고유값 −2cos(q), 고유벡터 성분은 sqrt(2/(L+1)) sin(qj)이다. 40번(짝수)의 국소 번호 j에 대해 n=(1−a Σ[2sin²(qj)/((L+1)sqrt(a²+4cos²(q)))])/2.
+      길이가 모두 짝수이며 ±sqrt(a²+4cos²(q))가 쌍으로 나와 전체 음의 상태는 40개이다. Python math로 계산한 전체 기준 0.28150102348, b=0…16의 값은 0.2763932023,
+      0.3062603524, 0.2769170837, 0.2865782843, 0.2796673453, 0.2828303400, 0.2808654084, 0.2819001699, 0.2812862196, 0.2816296109,
+      0.2814282333, 0.2815440047, 0.2814761281, 0.2815156963, 0.2814924262, 0.2815061000, 0.2814980292이다. 처음의 절대 오차는 약 0.005108에서
+      0.024759로 증가한다.
+    assumptions: 1부터 번호를 매긴 열린 사슬, b에서 L=2+2b, j=1+b. 전체 기준은 L=80, j=40. 절대온도 0, μ=0 eV, 홀짝 에너지 ±0.5 eV, 최근접 hopping −1 eV,
+      스핀 인자 1, 고정 Hamiltonian.
+  - id: gap-bound
+    claim: Chen과 Lu의 고정 Hamiltonian에서 전체 계와 부분계 양쪽에 공통 갭이 유지되면 내부 밀도 오차의 상한이 경계 거리와 함께 지수적으로 줄고 절단이 새로운 상태를 유도하면 가정이 깨질 수
+      있다.
+    locations:
+    - 4절 (1) 그림 다음 문단
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §3 식 (3.7–3.12), Assumption A·Theorem 3.2와 remark, §4 예 4.3
+      supports: 두 스펙트럼에 공통인 갭, 국소 밀도 오차에 대한 지수 상한을 제시하고 전체에만 갭이 있는 예를 계산한다.
+    - id: 10.1073/pnas.0505436102
+      provenance: Prodan and Kohn 2005
+      locator: 원고 1D Asymptotics 식 (5) 전후
+      supports: 1차원 절연체에서 갭 안 결합 상태가 없는 경우 밀도 응답의 지수 감쇠를 독립 유도하고 갭 안 상태가 점근형에 영향을 줄 수 있음을 설명한다.
+    check: 정리의 상수는 페르미 에너지, 갭, 유효 퍼텐셜의 유계성에 의존한다. 원고의 증명은 국소 평활 밀도로 제시한다. 제시한 문장은 저자 분석 대상으로 범위를 정하고 특정 오차값이나 관측점별 단조 감소를
+      요구하지 않는다.
+    assumptions: 고정 국소 Hamiltonian과 균일한 갭을 전제한다. 예제 그림의 점들은 연속계 정리의 정량 예측으로 제시하지 않았다.
+  - id: scaling
+    claim: 조밀 대각화의 비용 합은 전체 O(M³), 유사한 부분계 K개는 O(Km³)이며, 일정 정확도에서 크기 m이 고정되고 K가 M에 비례하면 부분계 대각화가 선형이다.
+    locations:
+    - description
+    - 도입
+    - 4절 (2)
+    - 5절
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: §1 비용·SCF 반복 횟수와 §2.1 식 (2.6) 뒤
+      supports: 기존 대각화의 삼차 비용과 영역 수가 계 크기에 비례할 때의 분할 비용, 반복 횟수의 의존성을 설명한다.
+    - id: 10.1073/pnas.0505436102
+      provenance: Prodan and Kohn 2005
+      locator: NEM applied to linear scaling of electronic structure algorithms
+      supports: 관심 셀과 버퍼를 포함한 계산의 비용에 셀 수를 곱하여 전체 계산량을 평가한다.
+    check: 각 영역의 비용을 합하면 Σ O(mα³) ≤ O(Km³)이다. 중심과 버퍼가 고정이면 K∝M이므로 이 항이 O(M)이다. 전자 수 조정·조립·퍼텐셜 갱신과 SCF 회수 및 병렬 실행시간은 이 연산 횟수와
+      별개의 양이다.
+    assumptions: 같은 정확도를 유지할 수 있고 기저의 공간 밀도와 중심 기저 수가 비슷한 크기 확장을 비교한다. 일부 고유값을 위한 반복법의 복잡도를 주장하지 않는다.
+  - id: summary-asset
+    claim: 요약 그림은 이 글을 위해 생성한 중심·버퍼 개념도이며 범례와 캡션이 일치한다.
+    locations:
+    - 요약 그림 및 대체 텍스트
+    - 2절 첫 문단
+    category: asset
+    status: supported
+    method: source
+    sources:
+    - id: experiment/diagrams/computational-science/divide-and-conquer/method/draft-av15rvhc/summary.png
+      provenance: 이 문서용 OpenAI Images 생성 원본
+      locator: 원본 PNG, 상위 prompt.txt, .agents/skills/illustrate-wiki-summary/scripts/render.py 38–40행
+      supports: gpt-image-2 생성 명령과 Core·Buffer 지시가 담긴 원본 프롬프트 및 배포본과 SHA-256이 같은 PNG를 확인했다.
+    check: 배포 PNG를 직접 열어 점선 안 청록 세 자리와 각 끝의 주황 이웃 하나, 바깥 회색 사슬, 두 지시선의 위치를 확인했다. 정량 측정 자료나 외부 저작물의 전재로 쓰이지 않는다.
+    assumptions: 생성 원본의 변경 없이 배포한다. 그림은 외부 전재 그림이 아니다.
+  - id: curve-asset
+    claim: 그림 1은 이 문서의 Hamiltonian으로 직접 계산한 버퍼 폭 0–16의 점유와 80자리 전체 기준을 표시한다.
+    locations:
+    - 그림 1
+    - 캡션·대체 텍스트
+    category: asset
+    status: supported
+    method: calculation
+    sources:
+    - id: experiment/dac/method/buffer.py
+      provenance: 위키 자체 계산 그래프
+      locator: occupation 함수, widths·reference 및 plot·axhline
+      supports: 같은 에너지·부호·인덱스의 행렬을 대각화하고 b=39를 전체 사슬로 취하여 자체 그래프를 만든다.
+    check: 배포 PNG를 직접 열어 가로축이 한쪽 폭, 세로축이 40번 점유, 수평 점선이 전체 기준임을 확인했다. 독립 계산한 17개 값으로 양·음 진동과 소수 6자리 범례를 대조했다.
+    assumptions: 선은 정수 폭에서 계산한 점들 사이를 이은 것이며 캡션은 각 점을 계산 결과로 명시한다.
+  - id: references
+    claim: 네 참고문헌의 제목·저자·게재지·권·쪽 또는 논문 번호·연도·DOI가 원 연구의 서지와 일치한다.
+    locations:
+    - 6절 참고문헌 1–4
+    category: bibliography
+    status: supported
+    method: source
+    sources:
+    - id: 10.1103/PhysRevLett.66.1438
+      provenance: Yang 1991
+      locator: APS 출판 기록과 Chen–Lu 저자 원고 참고문헌 Yang 항목
+      supports: Yang, PRL 66, 1438–1441 (1991), 논문 제목과 DOI.
+    - id: 10.1090/mcom/3066
+      provenance: Chen and Lu 2016
+      locator: AMS Mathematics of Computation 발행 기록 및 arXiv:1411.0066 원고 표지
+      supports: Chen과 Lu, Math. Comp. 85, 2919–2938 (2016), 제목과 저자 원고의 동일성.
+    - id: 10.1103/PhysRevB.95.045106
+      provenance: Yamada et al. 2017
+      locator: APS 출판 기록 및 arXiv:1611.06295 표지
+      supports: 네 저자 순서, 출판 제목, PRB 95, 045106 (2017).
+    - id: 10.1073/pnas.0505436102
+      provenance: Prodan and Kohn 2005
+      locator: PNAS 원 논문 PMC1188007 서지 및 arXiv:cond-mat/0503124 표지
+      supports: Prodan·Kohn, PNAS 102, 11635–11638 (2005), 제목과 DOI.
+    check: 학술지 출판본 제목을 기준으로 적었고 두 저자 원고와 출판본을 동일 연구로 취급했다. 직접 인용 문장은 없다.
+    assumptions: APS의 045106은 쪽 번호 범위 대신 쓰는 논문 번호이다.
+  summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.

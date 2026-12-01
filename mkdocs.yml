@@ -156,6 +156,9 @@ nav:
           - Wannier functions: computational-science/model-reduction/wannierization.md
           - Mode-space reduction: computational-science/model-reduction/mode-space-reduction.md
           - Overlapping fragments method: computational-science/model-reduction/overlapping-fragments-method.md
+      - Divide-and-conquer methods:
+          - Overview: computational-science/divide-and-conquer/index.md
+          - Divide-and-conquer electronic structure calculations: computational-science/divide-and-conquer/method.md
       - Geometric deep learning:
           - Overview: computational-science/geometric-deep-learning/index.md
           - Graph neural networks: computational-science/geometric-deep-learning/graph-neural-networks.md

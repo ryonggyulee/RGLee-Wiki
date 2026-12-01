@@ -2686,12 +2686,12 @@ documents:
   kind: article
   group: computational-science / divide-and-conquer
   hashes:
-    source: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
-    content: 8182e57eb5ec601b995f14e6b2a25f1e52b4536d3705251e47b7e34f8a5580e3
+    source: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
+    content: a35348a5f3cb1d19cdcfb989535e19c8c6fa720b646350f3cff110a63fac3b63
     outline: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
     presentation: 7139f3bcdf4f58afbbb34838c54a8a0ed7b0c38b78e0a23b62435672be8cf9b9
   metrics:
-    characters: 3732
+    characters: 3821
     explanatory_elements:
       total: 3
       figures: 2
@@ -2713,8 +2713,8 @@ documents:
       name: ''
       reasoning_effort: ''
       source: ''
-    source_hash: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
-    content_hash: 8182e57eb5ec601b995f14e6b2a25f1e52b4536d3705251e47b7e34f8a5580e3
+    source_hash: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
+    content_hash: a35348a5f3cb1d19cdcfb989535e19c8c6fa720b646350f3cff110a63fac3b63
     outline_hash: 453b153bf66959ecd9ccbfddded098b453d0964f06c20974a77893dc9363317d
     assets: *id002
     evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
@@ -2749,8 +2749,8 @@ documents:
       summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
     polish:
       updated_at: '2026-12-02'
-      from_source_hash: 1f1a5207ad3df973fcf2f5df6eb743711f6f291fb8a9bc0db6da4262cc454456
-      to_source_hash: 74afe61e19035640a334b45903b8780349bfff0bc51d77cb59d560c9b8650d51
+      from_source_hash: 0ee9095ef315e7ee6666f0723ba8fa60a5d9a964e640b2c712257c3c1f5ef349
+      to_source_hash: 51e735c8424a36d09c384a54c20c51ff06d745e2af1baaf4b11f4203f9898ff8
 - path: docs/computational-science/geometric-deep-learning/crystal-graph-convolutional-neural-networks.md
   topic: 'Geometric deep learning: Crystal graph convolutional neural networks'
   scope: CGCNN의 주기 결정 그래프, gated convolution, pooling, PyTorch 구현과 재현 규약을 설명

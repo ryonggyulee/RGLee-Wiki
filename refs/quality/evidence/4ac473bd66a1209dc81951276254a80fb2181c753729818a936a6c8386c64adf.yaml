@@ -1,0 +1,252 @@
+page: docs/computational-materials-science/molecular-simulation/charge-equilibration.md
+hashes:
+  source: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
+  content: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
+  outline: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
+  presentation: aa95c7f5921d1fd944f9506f4c159262365f0e1533073dab43d04d7e77024f53
+assets:
+  docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
+  docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+rubric_version: 4
+assessment:
+  scope: facts
+  source_hash: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
+  assets:
+    docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
+    docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+  coverage:
+    mode: full
+    baseline_source_hash: null
+    checked:
+    - 제목·description·도입과 1절의 부분 전하 정의, 에너지 전개, 원자 매개변수와 차폐
+    - 2절의 이원자식, 값·단위·이동 방향, 요약 그림과 에너지 그림 본체·대체 텍스트·캡션
+    - 3절의 전하 보존과 제약 최소화, 유일성, 전자 수 미분의 부호 및 DaC 점유와의 관계
+    - 4절의 해리 극한, NaCl 원 연구, 보완 방법과 5절 요약
+    - 6절 참고문헌 네 편과 저자 원고 식별
+    dependencies:
+    - 고정 원자 위치, 고정 총전하, 전하에 독립적인 대칭 J에서 이차식과 기울기를 유도한다.
+    - 양의 기본전하 단위, 경도 정의, J_AB의 원거리 극한을 두 예제와 그림에 공통 적용한다.
+    reused_evidence: []
+  findings:
+  - id: energy
+    claim: 주어진 배치와 합전하에서 연속 부분 전하에 대한 에너지를 최소화하며, 계수가 고정되면 원자별 일차·이차 항과 각 쌍의 교차 항을 더한다.
+    locations:
+    - description
+    - 도입
+    - 1절 첫 문단·표시식
+    - 5절
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - &id002
+      id: https://doi.org/10.1021/j100161a070
+      provenance: Rappé–Goddard 1991
+      locator: pp. 3358–3359, 전하 전개와 분자 에너지 식 (6′)–(12). 원문 사본 https://www.scribd.com/document/321441074/Charge-Equilibration-for-Molecular-Dy
+      supports: 원자 전하 변수, 분자 에너지의 쌍항, 총전하식 및 원자 기울기 평형을 확인했다.
+    - &id003
+      id: https://doi.org/10.1016/j.cplett.2007.02.065
+      provenance: Chen–Martínez 2007
+      locator: 저자 원고 https://arxiv.org/pdf/0807.2068 pp. 3–4, 식 (1)–(4) 및 바로 뒤 설명
+      supports: 이차 내부 에너지와 차폐된 쌍 상호작용으로 정의한 QEq를 일정 전자 수 아래 최소화한다.
+    check: 대칭 J에서 ½ qᵀJq의 비대각 원소 (i,j)와 (j,i)를 합쳐 i<j의 계수 1을 얻는다. q_i=Z_i−N_i에서 전자 ¼개에 해당하는 밀도를 더 배정하면 q_i가 ¼ 감소한다. 무차원 q_i에
+      곱하는 모든 계수의 단위는 에너지이다.
+    assumptions: 원자별 전자 수는 연속적인 모형의 배정량이며 외부 전하 공급원은 없다. 에너지 영점은 같은 원자 배치에서 정한다.
+  - id: hardness
+    claim: q=±1에서 이온화·전자부착 에너지에 맞춘 포물선의 일차계수는 (I+A)/2, 곡률 J는 I−A이고 양의 J일 때 이차항은 전하 축적에 비용을 준다.
+    locations:
+    - 1절 전기음성도·화학적 경도 문단
+    - 5절
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: https://doi.org/10.1021/j100161a070
+      provenance: Rappé–Goddard 1991
+      locator: pp. 3358–3359, 원자 전하 전개·식 (1)–(4), Table I
+      supports: 중성 원자 주위 에너지의 미분과 곡률을 분리했고 원자의 실제 매개변수에는 원자가 상태 보정도 고려한다.
+    - &id001
+      id: https://www.jstage.jst.go.jp/article/cbij/3/2/3_2_78/_pdf
+      provenance: Ogawa–Kitao–Kurita–Sekino–Tanaka 2003
+      locator: pp. 79–80, 식 (3) 뒤 J의 정의·Table 1, 식 (5) 이후
+      supports: 원소별 이차항에 ½을 쓰고 J를 절반 경도 기호 η의 두 배로 명시한다. 표에서 χ와 J를 eV로 쓴다.
+    check: χ+J/2=I 및 −χ+J/2=−A를 더하고 빼면 J=I−A, χ=(I+A)/2이다. χ가 큰 양수이면 q<0인 일차항이 음수이다. Chen–Martínez 저자 원고 식 (3)의 절반 경도 η 값을
+      본문 J와 동일시하지 않았다. 본문은 두 끝점을 맞춘 경우로 공식을 한정한다.
+    assumptions: 전자 친화도 A는 전자를 하나 붙일 때 방출되는 에너지를 양으로 센다. J는 본문이 명시한 전체 곡률이다.
+  - id: shielding
+    claim: 양의 J_AB는 반대 부호의 전하쌍 에너지를 낮추며, 원래의 QEq는 유한 크기 전하의 차폐, 먼 거리 쿨롱 극한 및 수소 전하 의존성을 갖는다.
+    locations:
+    - 1절 마지막 문단
+    - 2절
+    - 4절 극한
+    category: scientific
+    status: supported
+    method: source
+    sources:
+    - id: https://doi.org/10.1021/j100161a070
+      provenance: Rappé–Goddard 1991
+      locator: pp. 3359–3360, Shielding Corrections 식 (14)–(17), Fig. 1 및 수소 식 (20)–(21)
+      supports: 원거리 14.4/R, 궤도 분포 차폐 및 수소 궤도 지수·자기 상호작용의 전하 의존성을 명시한다.
+    - id: https://doi.org/10.1016/j.cplett.2007.02.065
+      provenance: Chen–Martínez 2007
+      locator: 저자 원고 식 (1)–(2), QEq(−H) 계산 정의
+      supports: 두 슬레이터 궤도 분포의 전자 반발 적분을 쓰며 원래 수소 보정을 생략한 모형을 구별한다.
+    - *id001
+    check: J_AB>0, q_Aq_B<0이면 교차 항은 음수이다. 양으로 정규화된 두 단위분포가 멀어지면 선도항이 1/R에 비례하며 0으로 간다. 따라서 동일한 원소 조합에서도 거리 변화는 기울기와 평형해에 영향을
+      줄 수 있다.
+    assumptions: 고정된 각 기하에서 전하에 독립적인 계수만 미분한다. 상대거리까지 고정한 N원자 전하 계산과 해리 경로를 따라 다른 기하를 비교하는 계산을 구분했다.
+  - id: two-site
+    claim: 중성 AB에서 q_A=x, q_B=−x이면 χ_B>χ_A일 때 A에서 B로 전자를 조금 옮기면 에너지가 낮아지고, K>0에서 x_*=(χ_B−χ_A)/K가 유일한 최소점이다.
+    locations:
+    - 도입과 요약 그림·캡션
+    - 2절 유도
+    - 5절
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - *id002
+    - *id003
+    check: 대입하면 선형항은 (χ_A−χ_B)x, 자기항과 교차항은 (J_AA/2+J_BB/2−J_AB)x²이다. 따라서 E′(0)=χ_A−χ_B, E″=K=J_AA+J_BB−2J_AB이다. 1절 에너지에서 직접
+      미분해 x의 부호를 결정했다.
+    assumptions: x>0은 A의 전자 결핍, B의 전자 과잉이다. q는 연속이고 자유로이 조절되는 구간에 해가 있다.
+  - id: numerical-figure
+    claim: 유한 거리와 무한 거리의 예제 에너지·곡선 최소점 및 기울기가 본문의 값과 일치한다.
+    locations:
+    - 2절 수치 예
+    - 그림 1·대체 텍스트·캡션
+    - 3절 수치 검산
+    - 4절 첫 문단
+    category: scientific
+    status: supported
+    method: calculation
+    sources:
+    - *id002
+    - *id003
+    check: 검토자가 fractions.Fraction으로 원래 2변수 에너지의 다섯 항을 각각 합했다. χ=(4,7), 대각 J=(10,12)에서 교차 J=5이면 K=12, x=1/4, E−E(0)=−3/8 eV,
+      g_A=g_B=21/4 eV이다. 교차 J=0이면 K=22, x=3/22, E−E(0)=−9/44 eV, g_A=g_B=59/11 eV이다. 두 경우 전하 합은 정확히 0이다. 그림의 실선과 파선이 원점을 함께
+      지나고 위 두 좌표에서 최소가 되며 각각 0.250, 0.136으로 표시됨을 확인했다.
+    assumptions: 본문의 값은 가상 매개변수이다. 가로축의 음수는 반대 방향으로 옮긴 전자량이고 영점은 두 원자 각각 무전하일 때이다.
+  - id: stationary
+    claim: 총전하 Q 아래 자유로운 원자들의 평형 기울기는 모두 동일하며, 허용 부분공간에서 양의 곡률이면 이 해가 유일한 최솟값이다.
+    locations:
+    - 도입
+    - 3절 전하 이동·표시식·유일성
+    - 5절 검산
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - *id002
+    - *id001
+    check: L=E−λ(Σq−Q)를 미분하면 χ+Jq=λ1과 1ᵀq=Q이다. 허용 방향 d=e_i−e_j를 택하면 일차 변화는 δ(g_i−g_j)이다. 임의의 다른 가능해가 q+d이면 1ᵀd=0이고 E(q+d)−E(q)=λ1ᵀd+½dᵀJd>0이다.
+      유한 차원에서 이 부분공간의 양의 정부호 이차형식은 강제적 증가를 보이므로 최소가 존재한다.
+    assumptions: 대칭 J, 한 개의 등식 제약, 활성화된 개별 전하 상한·하한은 없다. 원 논문의 경계에 고정된 원자는 본문의 ‘자유롭게 전하를 교환하는’ 범위에서 제외된다.
+  - id: dac
+    claim: 대표적 전자구조 DaC는 부분계 고유에너지와 공통 화학 퍼텐셜로 점유를 정해 전체 전자 수를 맞춘다. QEq에서는 q가 미지수이며 λ는 전하 미분값이다.
+    locations:
+    - description
+    - 3절 마지막 문단·DaC 내부 링크
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: https://doi.org/10.1090/mcom/3066
+      provenance: Jingrun Chen–Jianfeng Lu 2016
+      locator: 저자 원고 https://arxiv.org/pdf/1411.0066 p. 4, §2, steps 2–4, 식 (2.7)–(2.9)
+      supports: 부분계별 해밀토니언을 고유분해한 다음 모든 부분계에 같은 페르미 준위를 써서 가중 점유의 합을 N으로 맞춘다.
+    - id: https://doi.org/10.1063/1.472136
+      provenance: Lee–York–Yang 1996
+      locator: Linear-scaling semiempirical quantum calculations for macromolecules, 식 (7)–(9)
+      supports: 부분계 고유에너지와 단일 μ의 차이로 페르미 함수를 계산하고 전체 밀도 행렬의 전자 수를 정규화한다.
+    - *id003
+    - *id002
+    check: DaC 원문의 N은 부분계 기여에 가중치를 둔 총합이다. QEq 미지수와 계수에는 상태별 고유에너지나 점유가 없다. 핵전하가 고정되면 q_i=Z_i−N_i이고 dq_i/dN_i=−1이어서 동일한 전하
+      모형 안에서 ∂E/∂N_i=−g_i이다. 이 변수 변환을 DaC의 수치적 페르미 준위와의 동일시로 확장하지 않았다.
+    assumptions: 부분계에 공통 에너지 기준을 쓰는 DaC의 점유 단계와, 정해진 기하의 QEq를 비교했다.
+  - id: dissociation
+    claim: 서로 다른 전기음성도의 중성 이원자에 전체 중성만 강제하면 해리 후 유한한 분수 전하가 남을 수 있다. 원격 이동을 억제하는 모형이 존재하며 NaCl 원 연구가 이 한계를 보인다.
+    locations:
+    - description
+    - 4절
+    - 5절 마지막 문장
+    category: scientific
+    status: supported
+    method: derivation
+    sources:
+    - id: https://doi.org/10.1016/j.cplett.2007.02.065
+      provenance: Chen–Martínez 2007
+      locator: 저자 원고 pp. 4–5, 8, 식 (4), (7)–(8), Fig. 1 및 캡션
+      supports: 거리 감쇠와 NaCl의 QEq(−H) 비영 점근전하를 비교했고, CAS(8,5)/3-21G의 Mulliken·DMA 전하 및 QTPIE는 중성 해리를 보인다.
+    - id: https://doi.org/10.1063/1.2803060
+      provenance: Mathieu 2007
+      locator: J. Chem. Phys. 127, 224103, 저자 초록 https://pubmed.ncbi.nlm.nih.gov/18081386/
+      supports: 서로 다른 전기음성도의 중성 종에 분수 전하를 주는 문제와 원격 이동을 억제하는 에너지 항의 효과를 설명한다.
+    - id: https://doi.org/10.1021/j100161a070
+      provenance: Rappé–Goddard 1991
+      locator: p. 3359, Table I의 Na·Cl 행과 식 (14)
+      supports: 같은 매개변수 규약에서 Na와 Cl의 χ, J 및 원거리 쿨롱 항을 확인했다.
+    check: J_AB→0을 유도식에 넣으면 x_*→(χ_B−χ_A)/(J_AA+J_BB). 예제의 3/22와 별도로 원 QEq 표의 Na와 Cl 수치로 (8.564−2.843)/(4.592+9.892)=0.3950을
+      얻어 Chen–Martínez 저자 원고에 보고된 약 0.394인 양의 Na 전하와 방향·크기를 대조했다. NaCl 수치를 가상 예제에 대입하지 않았다. 단일 전하 합과 공통 기울기를 만족해도 중성 해리 조건은
+      자동으로 충족되지 않는다.
+    assumptions: 각각 중성으로 해리해야 하는 물리적 상태로 해석을 제한한다. 서로 전기음성도가 같으면 이원자식의 분자는 0이다. Mathieu는 본문 수준의 일반적 보완 원리에 대해서만 저자 초록을 사용했다.
+  - id: summary-asset
+    claim: 요약 그림은 동일 원자쌍에서 시험 전하와 평형 전하를 비교한 생성 개념도이다.
+    locations:
+    - 요약 그림·대체 텍스트·캡션
+    category: asset
+    status: supported
+    method: source
+    sources:
+    - id: experiment/diagrams/computational-materials-science/molecular-simulation/charge-equilibration/draft-z39k8a66/summary.png
+      provenance: 프로젝트 원본 생성물
+      locator: 같은 상위 경로의 prompt.txt와 .agents/skills/illustrate-wiki-summary/scripts/render.py의 generate 명령
+      supports: 도안과 실제 네 원자 원판, 두 상태 라벨, A·B 전하 및 상태 사이 화살표가 일치한다. 생성기는 gpt-image-2 모델과 PNG를 지정한다.
+    check: 배포본과 원본의 파일 SHA가 일치한다. 색·배치·A와 B의 순서가 두 패널에서 유지되고, 숫자와 부호가 0, 0에서 +x, −x로 변한다. 문헌 그림을 전재하지 않고 프로젝트용으로 생성했다.
+    assumptions: 그림은 전하값 배정의 비교이며 시간에 따른 원자 이동을 나타내지 않는다. 모델 표기는 생성기 설정 및 인계된 원본을 대조했다.
+  - id: curve-asset
+    claim: 그림 1은 본문 가상 매개변수를 대입한 자체 계산 그래프이다.
+    locations:
+    - 2절 그림 1·대체 텍스트·캡션
+    category: asset
+    status: supported
+    method: calculation
+    sources:
+    - id: experiment/qeq/energy.py
+      provenance: 프로젝트 자체 수치 도식
+      locator: SHA-256 ba11e45af21277936f8fbc0b972ce40b0bd0e75d9f55ab2889a3baa02d4fb123, cross 반복문·savefig
+      supports: 교차항 5, 0을 각기 대입한 포물선과 정점 두 개를 직접 그린다.
+    check: 실제 PNG에서 단위 eV, x축 전자 수, 범례·선종류·표시점을 육안 확인했다. numerical-figure에서 독립 계산한 좌표와 일치한다. 원 논문 도판의 재사용이 없다.
+    assumptions: 본문의 가상 매개변수에 해당하며 실험 곡선이나 문헌의 NaCl 계산을 표시하지 않는다.
+  - id: references
+    claim: 네 참고문헌의 제목·저자·저널·권·연도·쪽 또는 논문번호·DOI 및 [2] 저자 원고가 일치한다.
+    locations:
+    - 6절 참고문헌 1–4
+    - 본문 인용 표시
+    category: bibliography
+    status: supported
+    method: source
+    sources:
+    - id: https://doi.org/10.1021/j100161a070
+      provenance: Rappé–Goddard 1991
+      locator: ACS J. Phys. Chem. 95(8), 3358–3363 (1991), DOI 서지 및 원문 표제
+      supports: Rappé와 Goddard III의 제목과 모든 서지 필드를 대조했다.
+    - id: https://doi.org/10.1016/j.cplett.2007.02.065
+      provenance: Chen–Martínez 2007
+      locator: Elsevier Chemical Physics Letters 438(4–6), 315–320 (2007), PII S0009261407002618 및 arXiv:0807.2068 표제
+      supports: 두 저자와 제목, 권·면·연도·DOI가 일치하며 링크된 저자 원고는 동일 연구이다.
+    - id: https://doi.org/10.1090/mcom/3066
+      provenance: Jingrun Chen–Jianfeng Lu 2016
+      locator: AMS의 논문 서지와 저자 소속 Duke의 https://scholars.duke.edu/publication/1150375
+      supports: 제목과 두 저자, Math. Comp. 85, 2919–2938 (2016)과 DOI가 일치한다.
+    - id: https://doi.org/10.1063/1.2803060
+      provenance: Mathieu 2007
+      locator: 저자 초록과 서지, PMID 18081386
+      supports: 저자, 제목, J. Chem. Phys. 127(22), 224103 (2007) 및 DOI가 일치한다.
+    check: 본문은 [1] 원 QEq, [2] 이차 모형과 해리, [3] DaC 점유, [4] 원거리 이동 억제를 각각 인용했다. 직접 인용문은 없다.
+    assumptions: 출판본과 저자 원고는 같은 연구로 계산했다.
+  summary: 신규 본문 전체, 2개 그림의 실제 파일과 캡션, 참고문헌 4편을 확인했다. 가상 예제의 부호·곡률·두 극한의 에너지·전하합과 기울기가 원문 정의 및 독립 계산과 일치한다. 모든 항목 supported.
+  model:
+    name: ''
+    reasoning_effort: ''
+    source: ''

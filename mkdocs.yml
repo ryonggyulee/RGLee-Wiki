@@ -127,6 +127,7 @@ nav:
       - Molecular simulation:
           - Overview: computational-materials-science/molecular-simulation/index.md
           - Molecular dynamics: computational-materials-science/molecular-simulation/overview.md
+          - Charge equilibration (QEq): computational-materials-science/molecular-simulation/charge-equilibration.md
       - Defect physics:
           - Overview: computational-materials-science/point-defects/index.md
           - Charged defect formation energy: computational-materials-science/point-defects/charged-defect-formation-energy.md

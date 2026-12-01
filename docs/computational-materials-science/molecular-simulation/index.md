@@ -9,3 +9,4 @@ Molecular simulation에서는 계산 모형을 이용해 원자계의 구조와 
 ## 문서 목록
 
 - [Molecular dynamics](overview.md)
+- [Charge equilibration (QEq)](charge-equilibration.md)

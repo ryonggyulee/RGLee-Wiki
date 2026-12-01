@@ -441,12 +441,12 @@ documents:
   kind: index
   group: computational-materials-science
   hashes:
-    source: 1a5b4dabf0036d537956bb164dc955843fc70b8501a35bcf1c8de74de25c7caa
-    content: baf5bc505f925c1d14dd07459a2ac1d06a5c0e7fd016f09fbe7a4942e19195b2
+    source: 05db0e1566ab8a72a345dfcd9c154b1a0005fc753915c8cbbaa626e2018b1bb7
+    content: e377c4dddb051311e1be3237d8a429aa6bd26dddd4ee1d0268e57767ac018143
     outline: 4eb979ec28f5852c2a01d3b8e903a54c040158bc407ee0fdf48cb3d1d555564e
     presentation: 3223b442b42047b9373f1c05df70122c7e445eb21149391fb8d59db72aa2d6aa
   metrics:
-    characters: 727
+    characters: 752
     explanatory_elements:
       total: 0
       figures: 0
@@ -455,6 +455,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
+  assets: {}
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
@@ -593,18 +594,64 @@ documents:
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
+- path: docs/computational-materials-science/molecular-simulation/charge-equilibration.md
+  topic: Charge equilibration (QEq)
+  scope: 전하 평형화 방법에서 원자별 부분 전하를 구하는 원리를 두 원자의 에너지 최소화로 설명하고, 전자구조 분할 정복법의 점유 조건 및 결합 해리에서의 한계를 살펴봅니다.
+  kind: article
+  group: computational-materials-science / molecular-simulation
+  hashes:
+    source: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
+    content: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
+    outline: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
+    presentation: aa95c7f5921d1fd944f9506f4c159262365f0e1533073dab43d04d7e77024f53
+  metrics:
+    characters: 3066
+    explanatory_elements:
+      total: 5
+      figures: 2
+      tables: 0
+      equations: 3
+      code_blocks: 0
+  automatic_check: pass
+  issues: []
+  assets:
+    docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
+    docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+  review:
+    status: pass
+    scope: facts
+    coverage: full
+    rubric_version: 4
+    reviewed_at: '2026-12-02'
+    model:
+      name: ''
+      reasoning_effort: ''
+      source: ''
+    source_hash: 81fd18e9db736f87df7cc4c82ea7c837a2297034dfee64ba5a5f522037d983a8
+    content_hash: 412e79cb45721a3f81eba617ae1b0a45c84090beecfff6c2cc9b37dd43e13980
+    outline_hash: 82cb24d43cb425e0cb01e87a25f347cbe64537cb5f4c64bf08733e7392b4c4f3
+    assets:
+      docs/computational-materials-science/molecular-simulation/images/charge-equilibration-summary.png: 401abc4148a90f9a1350a6e969ff83e0a8c58d5aa713b3a4a8226bc549ec4307
+      docs/computational-materials-science/molecular-simulation/images/qeq-energy.png: c0be758669350ac16c0a34261246395c894b613b7e20019e3673a13a92a52b15
+    evidence_path: refs/quality/evidence/4ac473bd66a1209dc81951276254a80fb2181c753729818a936a6c8386c64adf.yaml
+    finding_counts:
+      supported: 11
+      mismatch: 0
+      insufficient: 0
+      inaccessible: 0
+    summary: 신규 본문 전체, 2개 그림의 실제 파일과 캡션, 참고문헌 4편을 확인했다. 가상 예제의 부호·곡률·두 극한의 에너지·전하합과 기울기가 원문 정의 및 독립 계산과 일치한다. 모든 항목 supported.
 - path: docs/computational-materials-science/molecular-simulation/index.md
   topic: Molecular simulation
   scope: Molecular simulation의 이론적 배경과 검증된 입문 문서를 연결하는 주제 인덱스
   kind: index
   group: computational-materials-science
   hashes:
-    source: 2b2adae2f3c42285187d56d3a6c0b3e8bfeef3976ebe0295a1da1c05161d81ff
-    content: af76ded5e269a60eb15f6f94b35405c23ef2f22b61b4d3d37d0c0cceccca33ab
+    source: 31e119da1a03f02baeb6c0823a38c36f1ce54fededc57469601a194e8bc8c3fd
+    content: e85302daa21c888058f7193d53b0024818ef173b5d9448c08359256b8c8a3656
     outline: ad2043f0a3af974f1b2584e82c7fdd8bb7c5aea16a15ef16bcb9b662270ef19d
     presentation: 6df3b0c2908b24dad4d4a22cf475ca0bfcc843aabea9430133c1344b425eb5a1
   metrics:
-    characters: 205
+    characters: 230
     explanatory_elements:
       total: 0
       figures: 0
@@ -613,6 +660,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
+  assets: {}
   review:
     status: excluded
     reason: Home과 index는 navigation hub이므로 scientific review에서 제외한다.
@@ -2613,12 +2661,12 @@ documents:
   kind: article
   group: computational-science / divide-and-conquer
   hashes:
-    source: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
-    content: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+    source: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
+    content: a3dec848a917f7eee89b283d830e7f6a62e4a7718acced47b76836d722fa004c
     outline: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
     presentation: bc19ed6bba89cca8bc5a3e0c62fbdcb68be0b341099b2978cacc4986c5f8065a
   metrics:
-    characters: 3525
+    characters: 3556
     explanatory_elements:
       total: 3
       figures: 2
@@ -2627,7 +2675,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets:
+  assets: &id001
     docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
     docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
   review:
@@ -2640,12 +2688,10 @@ documents:
       name: ''
       reasoning_effort: ''
       source: ''
-    source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
-    content_hash: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+    source_hash: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
+    content_hash: a3dec848a917f7eee89b283d830e7f6a62e4a7718acced47b76836d722fa004c
     outline_hash: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
-    assets:
-      docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
-      docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+    assets: *id001
     evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
     finding_counts:
       supported: 10
@@ -2653,6 +2699,33 @@ documents:
       insufficient: 0
       inaccessible: 0
     summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
+    scientific_review:
+      status: pass
+      scope: facts
+      coverage: full
+      rubric_version: 4
+      reviewed_at: '2026-12-02'
+      model:
+        name: ''
+        reasoning_effort: ''
+        source: ''
+      source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+      content_hash: 0625e2b24335d3bcc30ce872fbed8f647562e3ddd78e7c66f044bbb0748c19eb
+      outline_hash: 1119c811a453cebf3b5bbbba98675c566a94e61c32f56a51d52ce0b7a704f5d1
+      assets:
+        docs/computational-science/divide-and-conquer/images/method-summary.png: 34580abc8d3e2d73d607ae7f4e59dca6031facbefc193ffcb53951670ef8fa63
+        docs/computational-science/divide-and-conquer/images/buffer-convergence.png: f937c68beeb855b49393094a395ea0464e693f6b4f4f110fe239b834607d2ff8
+      evidence_path: refs/quality/evidence/e96df1677df528edbf45a71609fb359c438c3d9130e2a46ed4abb5a6d1a97b83.yaml
+      finding_counts:
+        supported: 10
+        mismatch: 0
+        insufficient: 0
+        inaccessible: 0
+      summary: 신규 본문 전체, 두 배포 그림과 네 문헌을 검토했다. 독립 투영자 계산이 버퍼 폭 17개와 전체 기준의 움직임 및 본문 수치를 재현했다. 모든 항목을 supported로 판정했다.
+    polish:
+      updated_at: '2026-12-02'
+      from_source_hash: a9012e335dd726ae2a07112903083c91fe703ddafaf9016c6b33d5f028b1e290
+      to_source_hash: 01c83fe9bc9713d1635ac889af87d7519171e1427d8e2bcad5f02348ee1a6702
 - path: docs/computational-science/geometric-deep-learning/crystal-graph-convolutional-neural-networks.md
   topic: 'Geometric deep learning: Crystal graph convolutional neural networks'
   scope: CGCNN의 주기 결정 그래프, gated convolution, pooling, PyTorch 구현과 재현 규약을 설명
@@ -6445,7 +6518,7 @@ documents:
       code_blocks: 0
   automatic_check: pass
   issues: []
-  assets: &id001
+  assets: &id002
     docs/device-physics/semiconductor-process/images/evaporation-chamber.jpg: aee5bcbdfb6a1daba17c67dbf58f85a42d6091b8babe3ba0e03ddbf575d2fe52
     docs/device-physics/semiconductor-process/images/thermal-cvd-reactor.svg: 126d1a10270d8fb07e706b3cea8fc671476dce4fabb0881847e5debb54dba008
     docs/device-physics/semiconductor-process/images/ald-basics-illustration.svg: dd046f422f52e81de5069186ee3c15bb71d26824343cf784c0a6d87dbc0a3f3d
@@ -6462,7 +6535,7 @@ documents:
     source_hash: 7c3283db279195bb2fb51ecf0640ae3738acdb1824b7ac735b967af81cc80587
     content_hash: b68e064513dcdef2918f646d3caa8397334c73e142ba3a5fa75cef3d4cc7cc5b
     outline_hash: 1cb8b8cb14ab9694cfb9a4fe57bf4ce0500d6b40bd3e0c3d7d528b5f44e0c784
-    assets: *id001
+    assets: *id002
     evidence_path: refs/quality/evidence/94dd4b2cbf282558b074b8931f9678b8363d2547a8a4afaf08d9fa432e6fc2d6.yaml
     finding_counts:
       supported: 12

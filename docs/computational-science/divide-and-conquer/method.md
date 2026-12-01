@@ -72,6 +72,8 @@ $$
 
 분할 정복법에서는 **어디까지 함께 풀지**와 **어디의 값을 취할지**를 따로 정합니다. 버퍼는 중심의 밀도를 계산할 때 빠지는 이웃의 영향을 줄이고, 분할 가중치는 겹치는 계산에서 얻은 밀도를 한 번씩 세도록 합니다. 공통 화학 퍼텐셜은 이렇게 조립한 밀도가 전체 전자 수를 만족하도록 점유를 정합니다. 사슬 예제에서처럼 버퍼 폭을 바꾸어 관심 위치의 오차를 확인해야, 작은 부분계만으로 원하는 정확도와 계산 비용을 함께 달성할 수 있는지 판단할 수 있습니다.[2,3]
 
+이어서 읽을 글 · [Charge equilibration (QEq)](../../computational-materials-science/molecular-simulation/charge-equilibration.md)
+
 ## 6. 참고문헌
 
 1. W. Yang, “Direct calculation of electron density in density-functional theory,” *Physical Review Letters* **66**, 1438–1441 (1991). [DOI](https://doi.org/10.1103/PhysRevLett.66.1438)

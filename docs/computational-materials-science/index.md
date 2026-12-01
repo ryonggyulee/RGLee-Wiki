@@ -18,6 +18,7 @@ Material science 영역에서는 원자·전자 수준의 계산 방법을 이�
 ### Molecular simulation
 
 - [Molecular dynamics](molecular-simulation/overview.md)
+- [Charge equilibration (QEq)](molecular-simulation/charge-equilibration.md)
 
 ### Defect physics
 
